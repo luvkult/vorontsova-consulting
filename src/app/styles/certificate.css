@@ -1,0 +1,173 @@
+/* Certificate stage — printable HTML page that becomes PDF via Cmd+P. */
+
+.certificate-stage {
+    min-height: 100svh;
+    background: linear-gradient(180deg, #f4eee7 0%, #fff 100%);
+    padding: 48px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.certificate-stage__bar {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.certificate-stage__hint {
+    max-width: 480px;
+    text-align: center;
+    color: var(--color-fg-muted, #6b6766);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.certificate {
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 1.414 / 1; /* A4 landscape proportion */
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 8% 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 30px 80px -30px rgba(24, 69, 185, 0.25), 0 6px 18px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 2px solid var(--brand-pink-solid);
+    border-radius: 14px;
+    pointer-events: none;
+    opacity: 0.85;
+}
+.certificate::after {
+    content: "";
+    position: absolute;
+    inset: 28px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.certificate__header {
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.certificate__overline {
+    font-family: var(--font-unbounded), system-ui, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--color-fg-muted, #6b6766);
+    margin: 0 0 8px;
+}
+
+.certificate__brand {
+    font-family: var(--font-marck), 'Times New Roman', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin: 0;
+    background: var(--brand-pink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.certificate__lead {
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--color-fg-muted, #6b6766);
+    margin: 0;
+    position: relative;
+}
+.certificate__lead--small { font-size: 0.95rem; }
+
+.certificate__name {
+    text-align: center;
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 6px 0;
+    color: var(--color-dark);
+    position: relative;
+}
+
+.certificate__course {
+    text-align: center;
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    margin: 8px 0;
+    color: var(--brand-blue-solid);
+    position: relative;
+}
+
+.certificate__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-top: 24px;
+    position: relative;
+}
+
+.certificate__sign {
+    display: flex;
+    flex-direction: column;
+    border-top: 1.5px solid var(--color-dark);
+    padding-top: 8px;
+    min-width: 240px;
+}
+.certificate__sign-name {
+    font-family: var(--font-marck), 'Times New Roman', serif;
+    font-size: 1.6rem;
+    color: var(--brand-pink-solid);
+}
+.certificate__sign-role {
+    font-size: 0.8rem;
+    color: var(--color-fg-muted, #6b6766);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.certificate__id {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: var(--color-fg-muted, #6b6766);
+}
+.certificate__id-num {
+    font-family: 'Menlo', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    color: var(--color-dark);
+}
+
+/* Print-mode — strip everything but the certificate itself. */
+@media print {
+    .certificate-stage { background: #ffffff; padding: 0; }
+    .certificate-stage__bar, .certificate-stage__hint { display: none !important; }
+    .certificate { box-shadow: none; border-radius: 0; max-width: none; width: 100%; aspect-ratio: auto; height: 100vh; padding: 6% 8%; }
+}
+
+@media (max-width: 768px) {
+    .certificate { aspect-ratio: auto; padding: 32px 24px; }
+    .certificate__footer { flex-direction: column; align-items: stretch; gap: 18px; }
+    .certificate__sign { min-width: 0; }
+    .certificate__id { text-align: left; }
+}

@@ -1,0 +1,44 @@
+/* ─── Custom Cursor Bubble ───────────────────────────────────────────────── */
+.cursor-bubble {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-color: #ffffff;
+    color: var(--color-black);
+    padding: 6px 12px 4px 12px;
+    border-radius: 50px 50px 50px 0px;
+    font-family: var(--font-marck), 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: left center;
+    z-index: 10000;
+    white-space: nowrap;
+}
+
+/* ─── Page Transition Scribble ───────────────────────────────────────────── */
+.transition-scribble {
+    position: fixed;
+    top: -50vh;
+    left: -50vw;
+    width: 200vw;
+    height: 200vh;
+    z-index: 9999;
+    pointer-events: none;
+    color: var(--color-darkblue);
+}
+
+/* ─── Transition States ──────────────────────────────────────────────────── */
+body.is-transitioning {
+    pointer-events: none !important;
+}
+
+body.is-transitioning .cursor-bubble {
+    opacity: 0 !important;
+    transform: scale(0) !important;
+    display: none !important;
+}

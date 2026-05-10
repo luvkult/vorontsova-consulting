@@ -1,0 +1,82 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Build / cache
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+.swc/
+
+# Tests / coverage
+/coverage
+/playwright-report
+/test-results
+.playwright/
+
+# Prisma — generated on build; never commit the output dir.
+/src/generated/prisma
+
+# Env / secrets — never commit these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+.npmrc
+
+# Editor / IDE
+.vscode
+.idea
+*.swp
+.history
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# Misc third-party
+.vercel
+.turbo
+
+# AI agents / assistants — keep private internal instructions out of the repo.
+.claude
+.claude/
+.cursor
+.cursor/
+.cursor-server/
+.aider*
+.ai
+AGENTS.md
+CLAUDE.md
+.copilot-instructions.md
+.windsurfrules
+
+# AI-authored playbooks / TODO lists / drafts — the maintainer keeps these
+# locally; the repo only ships universal docs (README, TESTING).
+MANUAL-TASKS.md
+MANUAL-TASKS-*.md
+PROD-READY-CHECKLIST.md
+PRODUCT-OVERVIEW.txt
+
+# Diploma papers (ПЗ / ТЗ / руководства по ГОСТ 19.x) — course deliverables,
+# not application code. Stay on the local FS.
+/docs
+
+# Local data / uploaded assets / generated PDFs that don't belong in VCS.
+/data
+/.tmp
+/uploads-local
+*.bak

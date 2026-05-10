@@ -1,0 +1,125 @@
+/* Club forum + subscription history. */
+
+.club-threads {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.club-thread {
+    background: #ffffff;
+    border: 1.5px solid #ece7e2;
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.club-thread.is-pinned { border-color: rgba(207, 32, 93, 0.35); background: rgba(207, 32, 93, 0.03); }
+.club-thread:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(24, 69, 185, 0.18); }
+
+.club-thread__link {
+    display: block;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.club-thread__title {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-dark);
+}
+
+.club-thread__pin { margin-right: 6px; }
+
+.club-thread__meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--color-fg-muted, #6b6766);
+}
+
+.club-post {
+    margin: 24px 0 32px;
+    padding: 24px 28px;
+    background: #ffffff;
+    border: 1.5px solid #ece7e2;
+    border-radius: 16px;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+.club-post p { margin: 0 0 12px; }
+.club-post p:last-child { margin-bottom: 0; }
+.club-post h2, .club-post h3 { font-weight: 800; margin: 18px 0 8px; }
+.club-post a { color: var(--brand-pink-solid); }
+.club-post code { background: rgba(0, 0, 0, 0.06); padding: 2px 6px; border-radius: 6px; font-family: 'Menlo', monospace; font-size: 0.92em; }
+.club-post blockquote { border-left: 3px solid var(--brand-pink-solid); padding: 4px 14px; margin: 12px 0; color: var(--color-fg-muted, #6b6766); font-style: italic; }
+
+.club-comments {
+    list-style: none;
+    margin: 16px 0 32px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.club-comment {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid #ece7e2;
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+.club-comment__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+.club-comment__date { color: var(--color-fg-muted, #6b6766); font-size: 0.78rem; }
+
+.club-comment__body { font-size: 0.95rem; line-height: 1.5; }
+.club-comment__body p { margin: 0 0 8px; }
+.club-comment__body p:last-child { margin-bottom: 0; }
+
+.club-comment-form { margin-top: 12px; }
+
+/* ─── Subscription invoices history ────────────────────────────────── */
+.account-invoices {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid #ece7e2;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.account-invoices th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--color-fg-muted, #6b6766);
+    background: rgba(0, 0, 0, 0.02);
+    border-bottom: 1px solid #ece7e2;
+}
+.account-invoices td {
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    border-bottom: 1px solid #f5f1ec;
+}
+.account-invoices tr:last-child td { border-bottom: 0; }
+
+.account-invoices__status--succeeded { color: #1F9B6C; font-weight: 600; }
+.account-invoices__status--failed { color: #D43A4A; font-weight: 600; }
+.account-invoices__status--pending { color: #C97E1F; font-weight: 600; }
+
+@media (max-width: 768px) {
+    .account-invoices th, .account-invoices td { padding: 10px; font-size: 0.85rem; }
+}

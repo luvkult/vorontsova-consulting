@@ -1,0 +1,119 @@
+/* Fonts are loaded via next/font/google in src/app/layout.jsx and exposed as
+   CSS variables: --font-manrope (body), --font-unbounded (display), --font-marck (script). */
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+    /* Voronцova Smart palette — old perfect_project variable names kept,
+       but values rebound to brand-aligned colors so the entire site picks them up
+       (marquee, service-cards, motion floating-labels, scribble transitions). */
+    --color-green: #1845B9;       /* was teal — now brand-blue-deep */
+    --color-lightblue: #6BB6FF;   /* was lavender — now brand-blue-mid */
+    --color-darkblue: #2785E4;    /* was royal — now brand-blue-light */
+    --color-lightgreen: #A8EAFA;  /* was mint pastel — now brand-cyan-light */
+    --color-orange: #F62A89;      /* was warm orange — now brand-pink-light */
+    --color-maroon: #CF205D;      /* was maroon — now brand-pink-deep */
+    --color-pink: #FBD4E5;        /* was pastel lavender — now soft brand pink */
+
+    --bg-color: #ffffff;          /* page background (white) */
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-dark: #1a1a1a;
+    --color-black-soft: #111111;
+    --color-black-deep: #0a0a0a;
+
+    /* Voronцova Smart brand gradients — primary identity layer */
+    --brand-pink: linear-gradient(138deg, #F62A89 0%, #CF205D 98.51%);
+    --brand-blue: linear-gradient(138deg, #1845B9 0%, #2785E4 98.51%);
+    --brand-cyan: linear-gradient(138deg, #39CEF7 0%, #A8EAFA 98.51%);
+
+    /* Solid fallbacks for stroke/fill where gradient is not viable */
+    --brand-pink-solid: #CF205D;
+    --brand-pink-light: #F62A89;
+    --brand-blue-solid: #1845B9;
+    --brand-blue-light: #2785E4;
+    --brand-cyan-solid: #39CEF7;
+    --brand-cyan-light: #A8EAFA;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────────── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::selection {
+    background-color: var(--brand-pink-light);
+    color: var(--color-white);
+}
+
+/* Prevent selection on non-text elements */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ─── Base Elements ──────────────────────────────────────────────────────────── */
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    color: var(--color-dark);
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: url("/cursors/default.svg") 2 0, auto;
+}
+
+html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: url("/cursors/default.svg") 2 0, auto;
+}
+
+/* Custom pointer EVERYWHERE on clickable elements — overrides browser default
+   that breaks the hand-drawn brand feel. Includes Next.js <Link>, <button>,
+   summary (accordion), labels, role=button. */
+a,
+a *,
+button,
+button *,
+[role="button"],
+[role="button"] *,
+summary,
+label[for],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+select {
+    cursor: url("/cursors/pointer.svg") 12 12, pointer;
+}
+
+/* Text inputs / textarea / contenteditable retain text-cursor flavor. */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="datetime-local"],
+input[type="date"],
+input[type="time"],
+input[type="url"],
+textarea,
+[contenteditable="true"] {
+    cursor: url("/cursors/text.svg") 12 12, text;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}

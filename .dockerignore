@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.local
+.env.production
+.next
+node_modules
+npm-debug.log*
+README.md
+.DS_Store
+.vscode
+.idea
+deploy/backups
+*.log
+.claude

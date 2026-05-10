@@ -1,0 +1,49 @@
+/* ─── Hero / Content Section ─────────────────────────────────────────────── */
+.content-section {
+    padding: 200px 20px 0px;
+    text-align: center;
+}
+
+.title-container {
+    margin-bottom: 80px;
+    position: relative;
+    display: inline-block;
+}
+
+.main-title {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    color: var(--color-black);
+    cursor: url("/cursors/text.svg") 12 12, auto;
+}
+
+.italic-text {
+    font-family: var(--font-marck), 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1em;
+    line-height: 1;
+    margin-left: 4px;
+    background: var(--brand-pink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.title-underline-svg {
+    position: absolute;
+    bottom: -15px;
+    right: 0;
+    width: 160px;
+    height: auto;
+    color: var(--color-black);
+}
+
+.title-underline-svg path {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+}

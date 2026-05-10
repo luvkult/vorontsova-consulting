@@ -1,0 +1,24 @@
+/* Global stylesheet — entry point. Imports all CSS partials in load order:
+   tokens → cross-cutting UI → page sections → responsive overrides. */
+
+@import './styles/base.css';
+@import './styles/cursor-bubble.css';
+@import './styles/navbar.css';
+@import './styles/hero.css';
+@import './styles/horizontal-words.css';
+@import './styles/motion-cards.css';
+@import './styles/showreel.css';
+@import './styles/title.css';
+@import './styles/service-cards.css';
+@import './styles/marquee.css';
+@import './styles/footer.css';
+@import './styles/pages.css';
+@import './styles/auth.css';
+@import './styles/learn.css';
+@import './styles/certificate.css';
+@import './styles/club.css';
+@import './styles/booking.css';
+@import './styles/admin.css';
+@import './styles/conversion.css';
+@import './styles/courses-catalog.css';
+@import './styles/responsive.css';

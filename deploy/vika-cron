@@ -1,0 +1,15 @@
+# Vika cron jobs — drop at /etc/cron.d/vika-cron, then:
+#   chmod 644 /etc/cron.d/vika-cron && service cron reload
+# Replace ${CRON_SECRET} with the real value from /opt/vika/.env
+
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Membership autocharge — daily at 04:00 (Vladivostok)
+0 4 * * * www-data curl -fsS -m 300 -H "Authorization: Bearer ${CRON_SECRET}" https://consulting.renvix.net/api/cron/subscription-charge >> /var/log/vika-cron.log 2>&1
+
+# Booking reminders — every hour (24h + 1h reminders, idempotent)
+0 * * * * www-data curl -fsS -m 120 -H "Authorization: Bearer ${CRON_SECRET}" https://consulting.renvix.net/api/cron/notify-upcoming >> /var/log/vika-cron.log 2>&1
+
+# Email sequences — daily at 04:30
+30 4 * * * www-data curl -fsS -m 300 -H "Authorization: Bearer ${CRON_SECRET}" https://consulting.renvix.net/api/cron/email-sequences >> /var/log/vika-cron.log 2>&1

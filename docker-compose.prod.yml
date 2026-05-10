@@ -1,0 +1,94 @@
+# Production compose for Vika.
+# Sits next to alex stack on the same VPS — no shared resources.
+# Run:
+#   docker compose -f docker-compose.prod.yml up -d --build
+
+name: vika-consulting-prod
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: vika-postgres-prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vika}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+      POSTGRES_DB: ${POSTGRES_DB:-vika}
+      TZ: Asia/Vladivostok
+      PGTZ: Asia/Vladivostok
+    volumes:
+      - vika_postgres_data:/var/lib/postgresql/data
+      - ./deploy/backups:/backups
+    # No host port mapping — DB only reachable inside compose network.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vika} -d ${POSTGRES_DB:-vika}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    container_name: vika-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-vika}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-vika}?schema=public
+      NODE_ENV: production
+    # Distinct host port from Alex (3000) — nginx proxies vika subdomain here.
+    ports:
+      - "127.0.0.1:3001:3000"
+
+  # One-shot migrator. Run once on first deploy and on schema changes:
+  #   docker compose -f docker-compose.prod.yml run --rm migrate
+  migrate:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: tools
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-vika}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-vika}?schema=public
+    command: >
+      sh -c "
+        npx prisma db push --accept-data-loss &&
+        npx prisma db seed
+      "
+
+  # Daily pg_dump at 04:00 Vladivostok. Retains 14 days of backups.
+  backup:
+    image: postgres:17-alpine
+    container_name: vika-backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGUSER: ${POSTGRES_USER:-vika}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-vika}
+      PGHOST: postgres
+      TZ: Asia/Vladivostok
+    volumes:
+      - ./deploy/backups:/backups
+    entrypoint: >
+      sh -c "
+        echo '0 4 * * * pg_dump -Fc -f /backups/vika-$$(date +\\%Y\\%m\\%d).dump && find /backups -name \"vika-*.dump\" -mtime +14 -delete' > /tmp/cron &&
+        crontab /tmp/cron &&
+        crond -f -l 8
+      "
+
+volumes:
+  vika_postgres_data:
+    name: vika_postgres_data

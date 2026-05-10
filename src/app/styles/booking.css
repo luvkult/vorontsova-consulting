@@ -1,0 +1,148 @@
+/* Booking — slot list, slot card, booking-card, whereby embed. */
+
+.slot-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    margin-top: 8px;
+}
+
+.slot-card {
+    background: #ffffff;
+    border: 1.5px solid #ece7e2;
+    border-radius: 18px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.slot-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -14px rgba(24, 69, 185, 0.2); border-color: rgba(207, 32, 93, 0.25); }
+
+.slot-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.slot-card__date { font-size: 0.95rem; font-weight: 700; color: var(--brand-pink-solid); }
+.slot-card__duration { font-size: 0.78rem; color: var(--color-fg-muted, #6b6766); white-space: nowrap; }
+
+.slot-card__topic { font-size: 1.1rem; font-weight: 700; margin: 0; line-height: 1.25; }
+.slot-card__host { font-size: 0.9rem; color: var(--color-fg-muted, #6b6766); margin: 0; }
+
+.slot-card__cta {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--brand-pink-solid);
+    text-decoration: none;
+    font-weight: 700;
+    transition: opacity 0.2s;
+}
+.slot-card__cta:hover { opacity: 0.78; }
+
+/* ─── Booking detail / list (account + curator) ────────────────────── */
+.booking-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.booking-card {
+    background: #ffffff;
+    border: 1.5px solid #ece7e2;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.booking-card--past { opacity: 0.78; }
+.booking-card--available { border-style: dashed; }
+
+.booking-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.booking-card__title { font-size: 1.05rem; font-weight: 700; margin: 0; line-height: 1.25; }
+.booking-card__sub { font-size: 0.85rem; color: var(--color-fg-muted, #6b6766); margin: 4px 0 0; }
+
+.booking-card__badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgba(24, 69, 185, 0.1);
+    color: var(--brand-blue-solid);
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+.booking-card__badge--live { background: rgba(31, 155, 108, 0.18); color: #1F9B6C; animation: live-pulse 1.6s ease-in-out infinite; }
+.booking-card__badge--canceled { background: rgba(212, 58, 74, 0.1); color: #D43A4A; }
+.booking-card__badge--completed { background: rgba(0, 0, 0, 0.05); color: var(--color-fg-muted, #6b6766); }
+
+@keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+.booking-card__hint { margin: 0; font-size: 0.9rem; color: var(--color-fg-muted, #6b6766); }
+.booking-card__note { margin: 0; padding: 12px 14px; background: rgba(0, 0, 0, 0.03); border-radius: 10px; font-size: 0.9rem; }
+
+.booking-card__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+/* ─── Whereby embed ───────────────────────────────────────────────── */
+.whereby-embed {
+    aspect-ratio: 16 / 10;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.whereby-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.whereby-embed--mock {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    background: #1a1a1a;
+    color: #f6f3ef;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-radius: 14px;
+}
+.whereby-embed--mock code {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    margin-top: 8px;
+    font-family: 'Menlo', monospace;
+    font-size: 0.82em;
+}
+
+@media (max-width: 768px) {
+    .slot-list { grid-template-columns: 1fr; }
+    .booking-card__head { flex-direction: column; align-items: stretch; }
+    .booking-card__badge { align-self: flex-start; }
+}

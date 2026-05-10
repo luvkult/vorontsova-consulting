@@ -1,0 +1,645 @@
+/* ─── Tablet (769px – 1200px) ────────────────────────────────────────────── */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .cards-wrapper {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 50px auto 50px;
+        padding-bottom: 50px;
+        gap: 40px;
+        overflow: visible;
+    }
+
+    .card {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: min(85%, 420px);
+        height: auto;
+        min-height: 400px;
+    }
+
+    .motion-card__title {
+        font-size: clamp(2.6rem, 6vw, 4rem);
+    }
+}
+
+/* ─── Medium (≤ 900px) ────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    .footer-column h3,
+    .footer-column address,
+    .footer-email {
+        font-size: 1.5rem;
+    }
+
+    .footer-big-text {
+        font-size: 40vw;
+    }
+}
+
+/* ─── Mobile (≤ 768px) ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* ── Navbar ─────────────────────── */
+    .navbar {
+        padding: 14px 16px;
+    }
+
+    .logo-truus {
+        width: 150px;
+    }
+
+    .logo-work-container {
+        width: 38px;
+        height: 34px;
+    }
+
+    .logo-work-text {
+        font-size: 0.9rem;
+        margin-left: 42px;
+    }
+
+    .nav-bar__whatsapp-svg {
+        width: 36px;
+    }
+
+    /* Work popout — compact on mobile so it fits viewport. */
+    .nav-left .nav-popout {
+        width: min(86vw, 280px);
+        max-height: calc(100svh - 60px);
+    }
+
+    .nav-left .nav-popout-inner {
+        padding: 60px 16px 16px;
+        gap: 12px;
+    }
+
+    .nav-work-item__img-wrap {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+    }
+
+    .nav-work-badge {
+        font-size: 0.85rem;
+        padding: 3px 10px;
+    }
+
+    .nav-work-title {
+        margin-top: 8px;
+        font-size: 0.95rem;
+    }
+
+    .nav-work-btn {
+        font-size: 1rem;
+        padding: 12px 16px;
+        margin-top: 4px;
+    }
+
+    /* WhatsApp/Telegram popout — same compact treatment. */
+    .nav-right .nav-popout-inner {
+        width: min(86vw, 280px);
+        padding: 60px 16px 16px;
+        gap: 12px;
+    }
+
+    .nav-wa-qr {
+        width: 150px;
+        height: 150px;
+        top: -40px;
+    }
+
+    .nav-wa-title {
+        font-size: 1.15rem;
+        margin-top: -20px;
+    }
+
+    .nav-wa-desc {
+        font-size: 0.92rem;
+        margin-bottom: 18px;
+    }
+
+    .nav-wa-link {
+        font-size: 1rem;
+    }
+
+    /* ── Vimeo Hero ─────────────────── */
+    .vimeo-hero {
+        width: calc(100% - 12px);
+        height: calc(100svh - 12px);
+        margin: 6px auto;
+        border-radius: 18px;
+    }
+
+    .vimeo-hero__title {
+        font-size: clamp(2rem, 9vw, 3.4rem);
+        letter-spacing: -1.5px;
+        gap: 0 0.12em;
+        padding: 0 4px;
+    }
+
+    .home-header__title {
+        bottom: 64px;
+        padding: 0 24px;
+    }
+
+    .home-header__star {
+        width: 0.65em;
+        height: 0.65em;
+        right: -0.45em;
+    }
+
+    .home-header__title-line-svg {
+        width: 106%;
+        height: 130%;
+        left: 52%;
+        transform: translate(-50%, -42%);
+    }
+
+    .vimeo-hero__controls {
+        left: 24px;
+        bottom: 22px;
+    }
+
+    .vimeo-mute-bubble__blob {
+        width: 90px;
+        height: 90px;
+    }
+
+    .vimeo-mute-bubble__icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* ── ServiceCards heading ───────── */
+    .content-section {
+        padding: 80px 24px 0;
+        overflow: visible;
+    }
+
+    .title-container {
+        margin-bottom: 50px;
+        max-width: 100%;
+        display: block;
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: clamp(2.2rem, 11vw, 3.4rem);
+        letter-spacing: -1.5px;
+        line-height: 0.95;
+        overflow-wrap: anywhere;
+    }
+
+    .title-underline-svg {
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        display: block;
+        margin: 10px auto 0;
+        width: 120px;
+    }
+
+    /* ── ServiceCards (vertical stack) ─ */
+    .cards-wrapper {
+        position: relative !important;
+        height: auto !important;
+        min-height: unset !important;
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 60px 16px 80px;
+        overflow: visible !important;
+    }
+
+    .card {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: rotate(0) !important;
+        width: min(82vw, 360px);
+        max-width: 360px;
+        min-height: 380px;
+        height: auto;
+        padding: 3rem 1.4rem 1.6rem;
+    }
+
+    .card-title {
+        font-size: clamp(1.5rem, 5.5vw, 1.9rem);
+        margin-top: 16px;
+    }
+
+    .card-list li {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    .card-sticker {
+        pointer-events: none;
+    }
+
+    /* Unified mobile sticker positioning — all centered above each card. */
+    .card-sticker {
+        top: -38px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) rotate(var(--sticker-tilt, 0deg)) !important;
+    }
+
+    .card-sticker.sticker-camera { width: 100px; --sticker-tilt: 5deg; }
+    .card-sticker.sticker-phone { width: 90px; --sticker-tilt: -3deg; }
+    .card-sticker.sticker-smiley { width: 90px; --sticker-tilt: 4deg; }
+    .card-sticker.sticker-hand { width: 90px; --sticker-tilt: -5deg; }
+    .card-sticker.sticker-heart { width: 96px; --sticker-tilt: 3deg; }
+
+    /* MotionCards (heading + cards block) — mobile vertical stack with proper spacing. */
+    .motion-cards-wrapper,
+    .motion-card-section {
+        padding: 60px 16px 80px;
+        overflow: visible;
+    }
+
+    .motion-card__heading {
+        padding: 0;
+        max-width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .motion-card__title {
+        font-size: clamp(2.2rem, 9vw, 3.4rem);
+        letter-spacing: -1.5px;
+        line-height: 0.95;
+        overflow-wrap: anywhere;
+    }
+
+    .motion-card__subtitle {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+        letter-spacing: -0.5px;
+        top: 0;
+    }
+
+    .motion-card__sticker--top {
+        right: -28px;
+        top: 105%;
+        width: 78px;
+        height: auto;
+    }
+
+    .motion-card__underline-svg {
+        width: 80%;
+        max-width: 320px;
+        margin: 12px auto 0;
+    }
+
+    .motion-card__cards-area {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        width: 100%;
+        max-width: 100%;
+        height: auto !important;
+        margin: 24px auto 32px;
+        padding: 12px 0;
+        overflow: visible;
+    }
+
+    .motion-card__blob {
+        opacity: 0.35;
+        transform: scale(0.8);
+    }
+
+    /* `display:contents` lets cards and labels be siblings of cards-area so we
+       can interleave them via `order` (label between cards 1&2, 2&3, 3&4). */
+    .motion-card__cards,
+    .motion-card__floating-labels {
+        display: contents !important;
+    }
+
+    .motion-card__card {
+        position: relative !important;
+        width: min(72vw, 300px);
+        max-width: 300px;
+        height: auto !important;
+        aspect-ratio: 4 / 5;
+        margin: 0 auto !important;
+        left: auto !important;
+        bottom: auto !important;
+        z-index: auto !important;
+    }
+
+    .motion-card__card--1 { order: 1; transform: rotate(-4deg) !important; }
+    .motion-card__floating-label--pink   { order: 2; }
+    .motion-card__card--2 { order: 3; transform: rotate(3deg) !important; }
+    .motion-card__floating-label--orange { order: 4; }
+    .motion-card__card--3 { order: 5; transform: rotate(-2deg) !important; }
+    .motion-card__floating-label--red    { order: 6; }
+    .motion-card__card--4 { order: 7; transform: rotate(4deg) !important; }
+
+    .motion-card__floating-label {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        margin: 0 !important;
+        width: fit-content;
+        max-width: calc(100vw - 64px);
+        white-space: normal;
+    }
+
+    .motion-card__floating-label--pink   { transform: rotate(-3deg) !important; }
+    .motion-card__floating-label--orange { transform: rotate(2.5deg) !important; }
+    .motion-card__floating-label--red    { transform: rotate(-1.5deg) !important; }
+
+    .motion-card__floating-text {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+        padding: 6px 14px;
+    }
+
+    .motion-card__description {
+        font-size: 1rem;
+        line-height: 1.5;
+        padding: 24px 4px 0;
+    }
+
+    .motion-card__footer-text {
+        margin-top: 16px;
+    }
+
+    /* HorizontalWords — keep GSAP horizontal-scroll pin, only push bottom-text far below
+       the animated h2 line so they don't overlap. */
+    .horizontal-words__h2 {
+        font-size: clamp(3rem, 14vw, 6rem);
+        letter-spacing: -2px;
+    }
+
+    .horizontal-words__bottom-text {
+        transform: translate(-50%, 13em) !important;
+        width: calc(100vw - 32px);
+        max-width: calc(100vw - 32px);
+        padding: 0;
+    }
+
+    .horizontal-words__bottom-text-l {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        max-width: 100%;
+    }
+
+    /* ── Showreel ───────────────────── */
+    .showreel-section {
+        padding: 80px 16px;
+        min-height: 60svh;
+    }
+
+    .showreel__title {
+        font-size: clamp(2rem, 9vw, 3.2rem);
+        letter-spacing: -1px;
+        line-height: 1;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+
+    .showreel__subtitle {
+        font-size: 1rem;
+        line-height: 1.4;
+        max-width: 90%;
+        margin: 12px auto 0;
+        text-align: center;
+        text-transform: none;
+    }
+
+    /* ── Double Marquee ─────────────── */
+    .Double-marquee {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 60px 24px 0;
+        gap: 0;
+        min-height: unset;
+    }
+
+    .marquee-left {
+        max-width: 100%;
+        width: 100%;
+        justify-content: flex-start;
+        align-items: flex-start;
+        min-height: 300px;
+    }
+
+    .marquee-text-container {
+        text-align: left;
+    }
+
+    .marquee-left h2 {
+        font-size: clamp(2.2rem, 9vw, 3rem);
+        letter-spacing: -1.5px;
+        margin-bottom: 0;
+        margin-right: 0;
+    }
+
+    .marquee-blob-container {
+        width: 220px;
+        height: 260px;
+        top: 50%;
+        left: 22%;
+    }
+
+    .marquee-svg-item:nth-child(1) {
+        width: 60px;
+        bottom: 10%;
+        left: 55%;
+    }
+
+    .marquee-svg-item:nth-child(2) {
+        width: 200px;
+        bottom: -5%;
+        left: 55%;
+    }
+
+    .marquee-underline {
+        top: 4.6rem;
+        right: auto;
+        left: 8.2rem;
+        width: 64px;
+    }
+
+    /* ── Logo grid 2-row horizontal scroll on mobile (animation off) ── */
+    .marquee-right {
+        display: grid;
+        grid-template-rows: 130px 130px;
+        grid-auto-flow: column;
+        grid-auto-columns: 130px;
+        gap: 8px;
+        width: 100%;
+        height: auto;
+        margin-right: 0;
+        padding: 20px 24px 32px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .marquee-right::-webkit-scrollbar {
+        display: none;
+    }
+
+    .marquee-column {
+        display: contents;
+    }
+
+    .marquee-column::before,
+    .marquee-column::after {
+        display: none;
+    }
+
+    .marquee-column:nth-child(1) .marquee-track,
+    .marquee-column:nth-child(2) .marquee-track {
+        display: contents;
+        animation: none;
+    }
+
+    .marquee-item {
+        width: 130px;
+        height: 130px;
+        flex-shrink: 0;
+    }
+
+    /* ── Footer ─────────────────────── */
+    .main-footer {
+        padding: 6px;
+    }
+
+    .footer-inner {
+        padding: 50px 20px 30px;
+        border-radius: 14px;
+        min-height: 100svh;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 36px;
+    }
+
+    .footer-column h3 {
+        font-size: 1.4rem;
+        letter-spacing: -0.5px;
+    }
+
+    .footer-column address {
+        font-size: 1.25rem;
+    }
+
+    .footer-email {
+        font-size: 1.3rem;
+    }
+
+    .footer-whatsapp {
+        font-size: 1.1rem;
+        margin-top: -6px;
+    }
+
+    .footer-map-link {
+        font-size: 0.95rem;
+    }
+
+
+    .footer-bottom {
+        margin-top: 200px;
+        position: relative;
+    }
+
+    /* Stickers fill the 200px gap above the wordmark — without pushing wordmark up. */
+    .footer-stickers {
+        position: absolute !important;
+        top: -200px !important;
+        left: 0 !important;
+        right: 0;
+        transform: none !important;
+        width: 100% !important;
+        height: 200px;
+        margin: 0;
+    }
+
+    .sticker-boom { left: 4% !important; bottom: auto !important; top: 18%; width: 88px !important; }
+    .sticker-smiley { left: 32% !important; bottom: auto !important; top: 55%; width: 88px !important; }
+    .sticker-heart { left: 58% !important; bottom: auto !important; top: 12%; width: 80px !important; }
+    .footer-sticker.sticker-hands { left: 10% !important; bottom: auto !important; top: 60%; width: 86px !important; }
+    .footer-sticker.sticker-100 { right: 8% !important; left: auto !important; bottom: auto !important; top: 50%; width: 78px !important; }
+    .footer-sticker.sticker-camera { right: 30% !important; left: auto !important; bottom: auto !important; top: 8%; width: 82px !important; }
+
+    .footer-logo__svg {
+        width: 110%;
+        margin-left: -5%;
+    }
+
+    .footer-big-text {
+        margin-top: -40px;
+    }
+
+    .footer-credits-wrapper {
+        margin-right: -15px;
+        margin-bottom: -15px;
+    }
+
+    .footer-credits {
+        font-size: 0.75rem;
+    }
+
+    .credits-box {
+        padding: 16px 20px;
+        gap: 20px;
+    }
+
+    .credits-label {
+        font-size: 0.85rem;
+    }
+
+    .credits-name {
+        font-size: 0.95rem;
+    }
+}
+
+/* ─── Auth pages (mobile + tablet) ─────────────────────────────────── */
+@media (max-width: 768px) {
+    .auth-shell { padding: 64px 16px 40px; min-height: calc(100svh - 76px); }
+    .auth-shell__card { padding: 28px 22px 24px; border-radius: 20px; }
+    .auth-shell__home { top: 16px; left: 16px; font-size: 0.85rem; }
+    .auth-shell__title { font-size: clamp(1.6rem, 7vw, 2rem); }
+    .auth-shell__lead { font-size: 0.92rem; }
+    .auth-form { gap: 14px; }
+    .auth-form__input { padding: 12px 13px; font-size: 0.98rem; }
+    .auth-form__input--code { font-size: 1.4rem; letter-spacing: 8px; padding: 14px 12px; }
+    .auth-form__submit { padding: 13px 18px; font-size: 0.98rem; }
+    .auth-form__consent { font-size: 0.82rem; }
+    .legal-page { padding: 40px 16px 60px; }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+    .auth-shell__card { max-width: 420px; }
+}
+
+@media (max-width: 768px) {
+    .vimeo-hero__cta {
+        bottom: 32px;
+        width: calc(100% - 32px);
+        max-width: 360px;
+    }
+    .vimeo-hero__cta-btn {
+        width: 100%;
+        padding: 12px 24px;
+        font-size: 1.4rem;
+    }
+}

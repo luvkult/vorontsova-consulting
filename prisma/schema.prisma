@@ -1,0 +1,514 @@
+// Voronцova Consulting — LMS for women's business mentoring school.
+// PostgreSQL 17 + Prisma 7 (driver adapter @prisma/adapter-pg).
+// Auth.js v5 compatible auth tables + custom domain models.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ===========================================================================
+// AUTH (Auth.js v5)
+// ===========================================================================
+
+enum UserRole {
+  STUDENT
+  CURATOR
+  ADMIN
+}
+
+model User {
+  id                String    @id @default(cuid())
+  name              String?
+  email             String    @unique
+  emailVerified     DateTime?
+  image             String?
+  passwordHash      String? // null when sign-up via magic-link only
+  phone             String?
+  role              UserRole  @default(STUDENT)
+  // Anti-bruteforce. Resets on successful sign-in.
+  failedSignInCount Int       @default(0)
+  lockedUntil       DateTime?
+  // Admin can deactivate without deleting (preserves homework + audit history).
+  isActive          Boolean   @default(true)
+  // Bumped on password change to invalidate older JWTs.
+  passwordChangedAt DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  accounts          Account[]
+  sessions          Session[]
+  purchases         CoursePurchase[]
+  lessonProgress    LessonProgress[]
+  homeworkSubmitted Homework[]       @relation("HomeworkAuthor")
+  homeworkReviewed  Homework[]       @relation("HomeworkReviewer")
+  consents          ConsentLog[]
+  auditEvents       AuditEvent[]
+  passwordResets    PasswordResetRequest[]
+  subscriptions     Subscription[]
+  clubThreads       ClubThread[]
+  clubComments      ClubComment[]
+  hostedSlots       BookingSlot[]    @relation("BookingHost")
+  attendedSlots     BookingSlot[]    @relation("BookingAttendee")
+  enrollments       SequenceEnrollment[]
+
+  @@index([email])
+}
+
+// OAuth provider links (kept ready for Phase C+ if Yandex / Google added).
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// Required by Auth.js even when using JWT strategy (adapter writes here on first sign-in).
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Magic-link + email verification one-shot tokens.
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// Two-step sign-up: stores credentials + 6-digit code hash until email is proven.
+// Promoted to a real User row only after the user confirms the code (Skillbox/GetCourse pattern).
+model PendingRegistration {
+  id                String   @id @default(cuid())
+  email             String   @unique
+  name              String
+  passwordHash      String
+  phone             String?
+  consentMarketing  Boolean  @default(false)
+  codeHash          String // sha256 of the 6-digit code
+  attempts          Int      @default(0)
+  expiresAt         DateTime
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([email])
+  @@index([expiresAt])
+}
+
+// =============================================================================
+// MEMBERSHIP / CLUB (Phase F)
+// =============================================================================
+// ФЗ-376 (вступает 01.03.2026): обязателен явный отдельный consent на recurring
+// (см. ConsentType.RECURRING) + one-click cancel в электронной форме.
+// Subscription remembers paymentMethodId from ЮKassa to charge subsequent periods
+// without user interaction (using payment_method_id).
+
+enum SubscriptionPlan {
+  CLUB_MONTHLY
+}
+
+enum SubscriptionStatus {
+  INCOMPLETE // first payment not yet succeeded
+  ACTIVE
+  PAST_DUE // last charge failed, in grace period
+  CANCELED // user opted out — access stays until currentPeriodEnd
+  EXPIRED
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  userId             String
+  plan               SubscriptionPlan   @default(CLUB_MONTHLY)
+  status             SubscriptionStatus @default(INCOMPLETE)
+  amountRub          Int
+  // ЮKassa payment_method.id returned in payment.succeeded with save_payment_method=true.
+  paymentMethodId    String?
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  // ФЗ-376: отказ пользователя — записываем момент. Доступ остаётся до currentPeriodEnd.
+  canceledAt         DateTime?
+  cancelReason       String?
+  // Used by cron retry: increments on failed charge, reset on success.
+  failedChargeCount  Int                @default(0)
+  lastChargeAt       DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user     User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoices SubscriptionInvoice[]
+
+  @@index([userId, status])
+  @@index([status, currentPeriodEnd])
+}
+
+model SubscriptionInvoice {
+  id             String    @id @default(cuid())
+  subscriptionId String
+  paymentId      String?
+  amountRub      Int
+  // SUCCEEDED | FAILED | PENDING
+  status         String
+  periodStart    DateTime
+  periodEnd      DateTime
+  paidAt         DateTime?
+  failureReason  String?
+  createdAt      DateTime  @default(now())
+
+  subscription Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([subscriptionId, createdAt])
+}
+
+model ClubThread {
+  id        String   @id @default(cuid())
+  authorId  String
+  title     String
+  contentMd String   @db.Text
+  isPinned  Boolean  @default(false)
+  isLocked  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author   User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments ClubComment[]
+
+  @@index([createdAt])
+  @@index([isPinned, createdAt])
+}
+
+model ClubComment {
+  id        String   @id @default(cuid())
+  threadId  String
+  authorId  String
+  contentMd String   @db.Text
+  createdAt DateTime @default(now())
+
+  thread ClubThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  author User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+}
+
+// =============================================================================
+// BOOKING (Phase G — 1-on-1 sessions)
+// =============================================================================
+// Curator/admin (host) publishes available slots; club member or course owner
+// books one. Whereby meeting URL is created at booking time.
+
+enum BookingStatus {
+  AVAILABLE
+  BOOKED
+  COMPLETED
+  CANCELED
+}
+
+model BookingSlot {
+  id              String        @id @default(cuid())
+  hostId          String
+  attendeeId      String?
+  startAt         DateTime
+  durationMin     Int           @default(30)
+  status          BookingStatus @default(AVAILABLE)
+  // Public note shown to attendees in the slot card (топик встречи).
+  topic           String?
+  attendeeNote    String?       @db.Text
+  hostNote        String?       @db.Text
+  wherebyMeetingId String?
+  wherebyRoomUrl   String?      @db.Text
+  // Reminder dispatch flags — set by /api/cron/notify-upcoming so we don't double-send.
+  reminded24h      Boolean      @default(false)
+  reminded1h       Boolean      @default(false)
+  bookedAt         DateTime?
+  canceledAt       DateTime?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  host     User  @relation("BookingHost", fields: [hostId], references: [id], onDelete: Cascade)
+  attendee User? @relation("BookingAttendee", fields: [attendeeId], references: [id], onDelete: SetNull)
+
+  @@index([hostId, startAt])
+  @@index([attendeeId, startAt])
+  @@index([status, startAt])
+}
+
+// =============================================================================
+// Warm-lead capture from the homepage "Подберём программу" form.
+model LeadInquiry {
+  id        String   @id @default(cuid())
+  name      String
+  contact   String
+  topic     String?  @db.Text
+  status    String   @default("new")
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+// EMAIL SEQUENCES (Phase H — drip campaigns)
+// =============================================================================
+// Linear sequence (no branching) — sufficient for ВКР MVP. Each step has a
+// delayDays from previous step (or enrollment for the first step).
+
+model EmailSequence {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String?  @db.Text
+  // Auto-enroll new users on signup if isActive AND autoEnrollOnSignup.
+  autoEnrollOnSignup Boolean @default(false)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  steps       EmailSequenceStep[]
+  enrollments SequenceEnrollment[]
+}
+
+model EmailSequenceStep {
+  id          String   @id @default(cuid())
+  sequenceId  String
+  orderIndex  Int
+  delayDays   Int      @default(1)
+  subject     String
+  bodyMd      String   @db.Text
+  createdAt   DateTime @default(now())
+
+  sequence EmailSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+
+  @@unique([sequenceId, orderIndex])
+}
+
+model SequenceEnrollment {
+  id            String    @id @default(cuid())
+  sequenceId    String
+  userId        String
+  nextStepIndex Int?      @default(0)
+  nextStepDueAt DateTime?
+  enrolledAt    DateTime  @default(now())
+  completedAt   DateTime?
+  unsubscribedAt DateTime?
+
+  sequence EmailSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([sequenceId, userId])
+  @@index([nextStepDueAt])
+}
+
+// Idempotency ledger for inbound webhooks (ЮKassa payment.succeeded etc.).
+// Unique key (source, externalId) — duplicate deliveries hit a P2002 and we
+// answer 200 without re-processing the side effect.
+model WebhookEvent {
+  id         String   @id @default(cuid())
+  source     String // "yookassa" | future providers
+  externalId String // event.object.id or event delivery id
+  eventType  String // "payment.succeeded" | "payment.canceled" | ...
+  payload    Json
+  receivedAt DateTime @default(now())
+
+  @@unique([source, externalId])
+  @@index([source, eventType, receivedAt])
+}
+
+// Single-use, time-limited password reset request. Token plaintext is emailed,
+// only the sha256 hash is stored — DB compromise alone doesn't reveal active links.
+model PasswordResetRequest {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ===========================================================================
+// COURSES
+// ===========================================================================
+
+model Course {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  summary         String // short tagline for catalog card
+  fullDescription String   @db.Text
+  priceRub        Int // amount in rubles, no kopecks
+  durationDays    Int // course access window from purchase date
+  mentorName      String
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  lessons   Lesson[]
+  purchases CoursePurchase[]
+
+  @@index([slug])
+  @@index([isPublished])
+}
+
+enum PurchaseStatus {
+  PENDING
+  PAID
+  REFUNDED
+  EXPIRED
+}
+
+model CoursePurchase {
+  id            String         @id @default(cuid())
+  userId        String
+  courseId      String
+  status        PurchaseStatus @default(PENDING)
+  amountRub     Int
+  paymentId     String? // ЮKassa payment.id
+  // Drip-content reference: lessons unlock relative to this date.
+  unlockBaseAt  DateTime?
+  paidAt        DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, courseId, status]) // one active purchase per user-course
+  @@index([userId, status])
+  @@index([paymentId])
+}
+
+model Lesson {
+  id              String   @id @default(cuid())
+  courseId        String
+  slug            String
+  title           String
+  contentMd       String   @db.Text // body in Markdown
+  // Mux signed-playback ID. Empty until video uploaded — lesson still visible
+  // (text-only intro lessons supported).
+  muxPlaybackId   String?
+  orderIndex      Int
+  // Days after purchase before lesson unlocks. 0 = available immediately.
+  dripUnlockDays  Int      @default(0)
+  hasHomework     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  course   Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress LessonProgress[]
+  homework Homework[]
+
+  @@unique([courseId, slug])
+  @@index([courseId, orderIndex])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+}
+
+enum HomeworkStatus {
+  SUBMITTED
+  APPROVED
+  RETURNED
+}
+
+model Homework {
+  id              String         @id @default(cuid())
+  lessonId        String
+  authorId        String
+  reviewerId      String?
+  contentMd       String         @db.Text
+  status          HomeworkStatus @default(SUBMITTED)
+  curatorComment  String?        @db.Text
+  submittedAt     DateTime       @default(now())
+  reviewedAt      DateTime?
+
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  author   User   @relation("HomeworkAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  reviewer User?  @relation("HomeworkReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([lessonId])
+  @@index([authorId, status])
+  @@index([reviewerId, status])
+}
+
+// ===========================================================================
+// 152-ФЗ COMPLIANCE — consent + audit log
+// ===========================================================================
+
+enum ConsentType {
+  TERMS // Пользовательское соглашение
+  PRIVACY // Политика конфиденциальности (ФЗ-152 ст. 9)
+  MARKETING // Согласие на email-рассылку
+  RECURRING // Согласие на регулярное списание по подписке (ФЗ-376 от 15.10.2025)
+}
+
+// Proof of obtained consent — required by ФЗ-152 art. 9 п. 4.
+// Versioned so legal can update terms without losing prior acceptances.
+model ConsentLog {
+  id          String      @id @default(cuid())
+  userId      String?
+  email       String? // captured for guest consents (lead-magnet form)
+  consentType ConsentType
+  version     String // e.g. "2026-05-07"
+  ipAddress   String?
+  userAgent   String?
+  acceptedAt  DateTime    @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([email])
+  @@index([consentType, version])
+}
+
+// Operator action ledger — required by ФЗ-152 art. 18.1 (учёт обработки персональных данных).
+model AuditEvent {
+  id         String   @id @default(cuid())
+  userId     String? // actor; null for system / cron events
+  eventType  String // "user.signin", "user.password_change", "course.purchased", "homework.reviewed", ...
+  targetType String? // "User", "Course", "Homework", ...
+  targetId   String?
+  ipAddress  String?
+  userAgent  String?
+  metadata   Json? // arbitrary event-specific fields
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([eventType, createdAt])
+}
