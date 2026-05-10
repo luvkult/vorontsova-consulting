@@ -4,6 +4,8 @@ import { headers } from "next/headers";
 import { prisma } from "@/lib/db";
 import { isYookassaIpAllowed } from "@/lib/webhook-ip";
 import { logAuditEvent } from "@/lib/audit";
+import { generateToken } from "@/lib/auth-tokens";
+import { sendCoursePurchaseWelcome } from "@/lib/email";
 
 // Always Node.js runtime — Prisma not edge-safe, raw IP only via Node headers.
 export const runtime = "nodejs";
@@ -146,7 +148,10 @@ export async function POST(req: Request) {
   }
 
   if (eventType === "payment.succeeded") {
-    const purchase = await prisma.coursePurchase.findUnique({ where: { id: purchaseId } });
+    const purchase = await prisma.coursePurchase.findUnique({
+      where: { id: purchaseId },
+      include: { user: true, course: { select: { title: true, slug: true } } },
+    });
     if (purchase && purchase.status !== "PAID") {
       await prisma.coursePurchase.update({
         where: { id: purchaseId },
@@ -165,6 +170,12 @@ export async function POST(req: Request) {
         targetId: purchase.id,
         metadata: { courseId: purchase.courseId, amountRub: purchase.amountRub },
       });
+
+      // Welcome email + (for guest checkout) one-time set-password link.
+      // Don't await heavy I/O — webhook must answer ≤10s.
+      sendPurchaseWelcomeAsync(purchase).catch((e) =>
+        console.error("[yookassa webhook] welcome email failed", e),
+      );
     }
   } else if (eventType === "payment.canceled") {
     await prisma.coursePurchase
@@ -176,4 +187,37 @@ export async function POST(req: Request) {
   }
 
   return NextResponse.json({ ok: true });
+}
+
+type PurchaseWithRelations = {
+  id: string;
+  userId: string;
+  user: { email: string; name: string | null; passwordHash: string | null };
+  course: { title: string; slug: string };
+};
+
+async function sendPurchaseWelcomeAsync(p: PurchaseWithRelations) {
+  if (!p.user.email) return;
+  const needsPassword = !p.user.passwordHash;
+  let token: string | undefined;
+  if (needsPassword) {
+    const t = generateToken();
+    await prisma.passwordResetRequest.create({
+      data: {
+        userId: p.userId,
+        tokenHash: t.hash,
+        // 7-day TTL — gives the user time to actually open the email.
+        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      },
+    });
+    token = t.plain;
+  }
+  await sendCoursePurchaseWelcome({
+    to: p.user.email,
+    name: p.user.name ?? "",
+    courseTitle: p.course.title,
+    courseSlug: p.course.slug,
+    needsPasswordSetup: needsPassword,
+    passwordSetToken: token,
+  });
 }

@@ -148,3 +148,54 @@ export async function sendWelcomeEmail(to: string, name: string) {
     text: `Добро пожаловать! Личный кабинет: ${appUrl}/account`,
   });
 }
+
+// Sent right after payment.succeeded webhook. Combines course access info
+// with a password-set link for guest-checkout users (no password yet).
+export async function sendCoursePurchaseWelcome(args: {
+  to: string;
+  name: string;
+  courseTitle: string;
+  courseSlug: string;
+  needsPasswordSetup: boolean;
+  passwordSetToken?: string;
+}) {
+  const safeName = args.name.trim().split(/\s+/)[0] || "Здравствуйте";
+  const courseUrl = `${appUrl}/learn/${encodeURIComponent(args.courseSlug)}`;
+  const passUrl = args.passwordSetToken
+    ? `${appUrl}/reset-password?token=${encodeURIComponent(args.passwordSetToken)}`
+    : null;
+
+  const passwordBlock = args.needsPasswordSetup && passUrl
+    ? `
+      <p style="margin:0 0 16px"><strong>Чтобы войти в кабинет, задайте пароль</strong> по ссылке ниже. Ссылка действует 7 дней.</p>
+      <div style="text-align:center;margin:0 0 24px">
+        <a href="${passUrl}" style="display:inline-block;background:linear-gradient(138deg,#F62A89 0%,#CF205D 98.51%);color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:12px;font-weight:700;font-size:16px">Задать пароль</a>
+      </div>
+      <p style="margin:0 0 24px;color:#6b6766;font-size:13px">Если кнопка не работает, скопируйте ссылку:<br /><a href="${passUrl}" style="color:#CF205D;word-break:break-all">${passUrl}</a></p>
+    `
+    : `
+      <div style="text-align:center;margin:0 0 24px">
+        <a href="${courseUrl}" style="display:inline-block;background:linear-gradient(138deg,#F62A89 0%,#CF205D 98.51%);color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:12px;font-weight:700;font-size:16px">Перейти к курсу</a>
+      </div>
+    `;
+
+  const html = shell({
+    preheader: `Доступ к курсу «${args.courseTitle}» открыт`,
+    title: "Оплата прошла — доступ открыт",
+    body: `
+      <p style="margin:0 0 16px">${escape(safeName)}, спасибо за покупку курса <strong>«${escape(args.courseTitle)}»</strong>.</p>
+      <p style="margin:0 0 16px">Доступ к материалам открыт в личном кабинете.</p>
+      ${passwordBlock}
+      <p style="margin:0 0 8px;color:#6b6766;font-size:13px">Электронный чек придёт отдельным письмом от ЮKassa.</p>
+      <p style="margin:0;color:#6b6766;font-size:13px">Вопросы — ответьте на это письмо или пишите в Telegram: <a href="https://t.me/vorontsovadvij" style="color:#CF205D">@vorontsovadvij</a>.</p>
+    `,
+  });
+  return sendEmail({
+    to: args.to,
+    subject: `Доступ к курсу «${args.courseTitle}» открыт`,
+    html,
+    text: args.needsPasswordSetup && passUrl
+      ? `Доступ к курсу открыт. Задайте пароль: ${passUrl}\nПосле этого — личный кабинет: ${appUrl}/account`
+      : `Доступ к курсу открыт: ${courseUrl}`,
+  });
+}
