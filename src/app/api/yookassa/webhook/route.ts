@@ -155,6 +155,17 @@ export async function POST(req: Request) {
       include: { user: true, course: { select: { title: true, slug: true } } },
     });
     if (purchase && purchase.status !== "PAID") {
+      // If user already has a PAID purchase for the same course (re-payment,
+      // refunded-then-rebought) the (userId, courseId, status) unique would
+      // explode. Drop the previous PAID first so this latest purchase wins.
+      await prisma.coursePurchase.deleteMany({
+        where: {
+          userId: purchase.userId,
+          courseId: purchase.courseId,
+          status: "PAID",
+          NOT: { id: purchaseId },
+        },
+      });
       await prisma.coursePurchase.update({
         where: { id: purchaseId },
         data: {
