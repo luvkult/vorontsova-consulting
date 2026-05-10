@@ -27,8 +27,8 @@
     /* 16:9 inverted */
     border: none;
     pointer-events: none;
-    /* Lift midtones a touch so Maria's face reads on dark backgrounds. */
-    filter: brightness(1.12) saturate(1.05);
+    /* Lift midtones noticeably so Maria's face reads on dark backgrounds. */
+    filter: brightness(1.28) contrast(1.06) saturate(1.12);
 }
 
 /* ── Thumbnail placeholder ── */
