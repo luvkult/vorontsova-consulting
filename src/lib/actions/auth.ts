@@ -43,19 +43,22 @@ const passwordSchema = z
   .regex(/[A-Za-zА-Яа-яЁё]/, "Должна быть хотя бы одна буква")
   .regex(/[0-9]/, "Должна быть хотя бы одна цифра");
 
-const phoneSchema = z
-  .string()
-  .optional()
-  .transform((v) => {
-    if (!v) return v;
+const phoneSchema = z.preprocess(
+  (v) => {
+    if (v === null || v === undefined) return undefined;
+    if (typeof v !== "string") return v;
     const cleaned = v.replace(/[^\d+]/g, "");
-    // "+7" alone (placeholder echo) → treat as empty.
-    return cleaned === "+7" || cleaned === "+" || cleaned === "" ? undefined : cleaned;
-  })
-  .refine(
-    (v) => !v || /^\+?7\d{10}$/.test(v),
-    "Телефон в формате +7 (___) ___-__-__",
-  );
+    if (cleaned === "" || cleaned === "+" || cleaned === "+7") return undefined;
+    return cleaned;
+  },
+  z
+    .string()
+    .optional()
+    .refine(
+      (v) => !v || /^\+?7\d{10}$/.test(v),
+      "Телефон в формате +7 (___) ___-__-__",
+    ),
+);
 
 async function clientIp() {
   const h = await headers();
@@ -95,8 +98,16 @@ function clearFails(ip: string, email: string) {
 // =============================================================================
 
 const signInSchema = z.object({
-  email: z.string().email("Введите корректный email"),
-  password: z.string().min(1, "Введите пароль"),
+  email: z
+    .preprocess(
+      (v) => (v === null || v === undefined ? "" : v),
+      z.string().email("Введите корректный email"),
+    ),
+  password: z
+    .preprocess(
+      (v) => (v === null || v === undefined ? "" : v),
+      z.string().min(1, "Введите пароль"),
+    ),
 });
 
 export async function signInAction(_prev: AuthState, fd: FormData): Promise<AuthState> {
@@ -187,16 +198,33 @@ export async function signInAction(_prev: AuthState, fd: FormData): Promise<Auth
 // SIGN-UP — step 1 (collect data, send 6-digit code)
 // =============================================================================
 
+// FormData.get() returns null for absent fields and unchecked checkboxes.
+// Coerce to "" so the schema's custom message wins over zod's default
+// «expected string, received null».
+const fromFD = z.preprocess(
+  (v) => (v === null || v === undefined ? "" : v),
+  z.string(),
+);
+const fromFDOptional = z.preprocess(
+  (v) => (v === null || v === undefined || v === "" ? undefined : v),
+  z.string().optional(),
+);
+
 const signUpSchema = z.object({
-  name: z.string().trim().min(2, "Минимум 2 символа").max(80),
-  email: z.string().email("Введите корректный email"),
-  password: passwordSchema,
+  name: fromFD.pipe(z.string().trim().min(2, "Минимум 2 символа").max(80)),
+  email: fromFD.pipe(z.string().email("Введите корректный email")),
+  password: fromFD.pipe(passwordSchema),
   phone: phoneSchema,
   // ФЗ-152 ст. 9 п. 4 — отдельное согласие, не объединённое с submit.
-  consent: z.literal("on", { message: "Без согласия зарегистрироваться нельзя" }),
-  marketing: z.string().optional().transform((v) => v === "on"),
+  consent: fromFD.pipe(
+    z.literal("on", { message: "Без согласия зарегистрироваться нельзя" }),
+  ),
+  marketing: z.preprocess(
+    (v) => (v === null || v === undefined ? "" : v),
+    z.string().transform((v) => v === "on"),
+  ),
   // Honeypot — заполняется только ботами.
-  hp: z.string().max(0).optional(),
+  hp: fromFDOptional.pipe(z.string().max(0).optional()),
 });
 
 export async function signUpAction(_prev: AuthState, fd: FormData): Promise<AuthState> {
