@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { brands, colors } from '@/lib/marquee-brands';
+import { brands, colors, brandTileBg } from '@/lib/marquee-brands';
 
 // ─── Shuffle helpers ─────────────────────────────────────────────────────────
 function shuffleArray(array) {
@@ -51,7 +51,12 @@ function buildMarqueeItems(isMobile) {
     for (let t = 0; t < 2; t++) {
         const shuffledBrands = shuffleNoAdjacentSrc(brands);
         const assignedColors = assignColorsNoAdjacent(shuffledBrands.length, colors);
-        const items = shuffledBrands.map((brand, i) => ({ brand, color: assignedColors[i] }));
+        // Per-brand tone wins over the shuffled palette assignment so each
+        // logo lands on a tile that complements its dominant color.
+        const items = shuffledBrands.map((brand, i) => ({
+            brand,
+            color: brandTileBg(brand, assignedColors[i]),
+        }));
         tracks[t] = isMobile ? items : [...items, ...items]; // duplicate for seamless loop
     }
     return tracks;

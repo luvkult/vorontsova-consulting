@@ -87,6 +87,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
     return (
         <html lang="ru" className={`${manrope.variable} ${unbounded.variable} ${marckScript.variable}`}>
+            <head>
+                {/* Preconnect to Unsplash so the testimonials marquee photos
+                    finish DNS+TLS handshake during initial paint instead of
+                    blocking the first frame on mobile. */}
+                <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
+                <link rel="dns-prefetch" href="https://images.unsplash.com" />
+            </head>
             <body>
                 {/* Initial preloader cover — server-rendered with inline styles so it's visible
                     on first paint, before global CSS loads. TransitionScribble fades it out

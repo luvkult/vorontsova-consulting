@@ -31,7 +31,7 @@ export default function CoursesMentor() {
             <div className="cm__inner">
                 <div className="cm__photo" data-reveal>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/motion-cards/card-1.jpg" alt="Мария Воронцова" />
+                    <img src="/mentor/maria-vorontsova.jpg" alt="Мария Воронцова" loading="lazy" decoding="async" />
                 </div>
                 <div className="cm__content">
                     <span className="cm__overline" data-reveal>Кто учит</span>
