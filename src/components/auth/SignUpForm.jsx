@@ -90,7 +90,7 @@ export default function SignUpForm() {
                     <input type="checkbox" name="consent" required />
                     <span>
                         Принимаю <Link href="/legal/privacy" target="_blank" className="auth-form__link">политику конфиденциальности</Link>
-                        {" "}и согласен(на) на обработку персональных данных по ФЗ-152.
+                        {" "}и условия <Link href="/legal/terms" target="_blank" className="auth-form__link">пользовательского соглашения</Link>.
                     </span>
                 </label>
                 {state?.fieldErrors?.consent ? <small className="auth-form__field-error">{state.fieldErrors.consent}</small> : null}

@@ -171,6 +171,7 @@ export default function Footer() {
                     <span className="footer-badge">Документы</span>
                     <ul className="footer-nav">
                         <li><a href="/legal/privacy">Политика конфиденциальности</a></li>
+                        <li><a href="/legal/cookies">Файлы cookie</a></li>
                         <li><a href="/legal/terms">Оферта</a></li>
                         <li><a href="/legal/terms#refund">Возврат средств</a></li>
                         <li><a href="/legal/terms#requisites">Реквизиты ИП</a></li>

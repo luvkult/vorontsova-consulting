@@ -28,8 +28,8 @@ export default function ContactForm() {
             <label className="app-form__consent">
                 <input type="checkbox" name="consent" />
                 <span>
-                    Я даю согласие на обработку персональных данных в соответствии с{" "}
-                    <a href="/legal/privacy">Политикой конфиденциальности</a> для целей обратной связи школы Воронцова Консалтинг (ФЗ-152).
+                    Согласна с{" "}
+                    <a href="/legal/privacy">политикой обработки данных</a>.
                 </span>
             </label>
             {state?.fieldErrors?.consent ? <small style={{ color: "#D43A4A" }}>{state.fieldErrors.consent}</small> : null}

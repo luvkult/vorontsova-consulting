@@ -24,8 +24,8 @@ export default function LeadMagnetForm({ leadSlug }) {
             <label className="app-form__consent">
                 <input type="checkbox" name="consent" />
                 <span>
-                    Я согласен(на) с обработкой персональных данных по{" "}
-                    <a href="/legal/privacy">Политике конфиденциальности</a> для получения материала (ФЗ-152).
+                    Согласна с{" "}
+                    <a href="/legal/privacy">политикой обработки данных</a>.
                 </span>
             </label>
             {state?.fieldErrors?.consent ? <small style={{ color: "#D43A4A" }}>{state.fieldErrors.consent}</small> : null}

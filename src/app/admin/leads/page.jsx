@@ -21,7 +21,7 @@ export default async function AdminLeadsPage() {
         <>
             <header className="admin-page__head">
                 <h1 className="admin-page__title">Лиды</h1>
-                <p className="admin-page__lead">Email'ы, согласившиеся на обработку (ФЗ-152). Всего уникальных: {emails.length}.</p>
+                <p className="admin-page__lead">Email'ы с подтверждённым согласием на обработку данных. Всего уникальных: {emails.length}.</p>
             </header>
 
             <details style={{ margin: "16px 0", background: "#fff", padding: 16, borderRadius: 12, border: "1px solid #ece7e2" }}>

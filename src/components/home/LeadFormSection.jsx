@@ -94,9 +94,8 @@ export default function LeadFormSection() {
                             <label className="lead-cta__consent">
                                 <input type="checkbox" name="consent" required />
                                 <span>
-                                    Согласна на обработку персональных данных по{' '}
-                                    <Link href="/legal/privacy" className="lead-cta__link" target="_blank">политике</Link>{' '}
-                                    (ФЗ-152).
+                                    Согласна с{' '}
+                                    <Link href="/legal/privacy" className="lead-cta__link" target="_blank">политикой обработки данных</Link>.
                                 </span>
                             </label>
                             {state?.fieldErrors?.consent ? <small className="lead-cta__err">{state.fieldErrors.consent}</small> : null}

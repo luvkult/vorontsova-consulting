@@ -63,7 +63,7 @@ export default function CheckoutForm({ courseId, defaultName, defaultEmail, defa
             </button>
 
             <p className="auth-form__hint">
-                Оплата через ЮKassa. Чек по 54-ФЗ придёт на email сразу после оплаты.
+                Оплата через ЮKassa. Электронный чек придёт на email сразу после оплаты.
             </p>
         </form>
     );

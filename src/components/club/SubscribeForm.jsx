@@ -18,7 +18,7 @@ export default function SubscribeForm({ amountRub }) {
                     <input type="checkbox" name="consent" required />
                     <span>
                         Принимаю <Link href="/legal/privacy" target="_blank" className="auth-form__link">политику конфиденциальности</Link>
-                        {" "}и условия <Link href="/legal/terms" target="_blank" className="auth-form__link">оферты</Link> (ФЗ-152).
+                        {" "}и условия <Link href="/legal/terms" target="_blank" className="auth-form__link">оферты</Link>.
                     </span>
                 </label>
                 {state?.fieldErrors?.consent ? <small className="auth-form__field-error">{state.fieldErrors.consent}</small> : null}
@@ -27,8 +27,8 @@ export default function SubscribeForm({ amountRub }) {
                     <input type="checkbox" name="consentRecurring" required />
                     <span>
                         <strong>Согласна на регулярное списание</strong> {amountRub} ₽ каждые 30 дней с привязанной карты.
-                        Подписку можно отменить в один клик в личном кабинете в любой момент — после отмены доступ
-                        сохранится до конца оплаченного периода. Соответствует ФЗ-376 от 15.10.2025.
+                        Подписку можно отменить в любой момент в личном кабинете — после отмены доступ сохранится
+                        до конца оплаченного периода.
                     </span>
                 </label>
                 {state?.fieldErrors?.consentRecurring ? <small className="auth-form__field-error">{state.fieldErrors.consentRecurring}</small> : null}
@@ -41,7 +41,7 @@ export default function SubscribeForm({ amountRub }) {
             </button>
 
             <p className="auth-form__hint">
-                Безопасная оплата через ЮKassa. Чек по 54-ФЗ — на email сразу после списания.
+                Безопасная оплата через ЮKassa. Электронный чек придёт на email сразу после списания.
             </p>
         </form>
     );
