@@ -14,6 +14,7 @@ const NAV = [
     { href: "/admin/leads", label: "Лиды" },
     { href: "/admin/sequences", label: "Email-цепочки" },
     { href: "/admin/forum", label: "Форум" },
+    { href: "/admin/audit", label: "Журнал" },
 ];
 
 export default async function AdminLayout({ children }) {
