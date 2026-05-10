@@ -8,6 +8,8 @@ import PageHero from "@/components/layout/PageHero";
 import BookSlotForm from "@/components/booking/BookSlotForm";
 import { formatSlotRange } from "@/lib/slot-format";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
     const { id } = await params;
     const slot = await prisma.bookingSlot.findUnique({

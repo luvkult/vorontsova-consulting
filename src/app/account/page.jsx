@@ -8,6 +8,8 @@ import SignOutButton from "@/components/auth/SignOutButton";
 import ProfileForm from "@/components/auth/ProfileForm";
 import { hasActiveClubSubscription } from "@/lib/subscription";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Кабинет — Воронцова Консалтинг",
     description: "Личный кабинет ученицы школы Воронцова Консалтинг.",

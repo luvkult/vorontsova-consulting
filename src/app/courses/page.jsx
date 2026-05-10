@@ -8,6 +8,8 @@ import CoursesCompare from "@/components/courses/CoursesCompare";
 import CoursesFaq from "@/components/courses/CoursesFaq";
 import CoursesCta from "@/components/courses/CoursesCta";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Курсы и менторинг — Воронцова Консалтинг",
     description:

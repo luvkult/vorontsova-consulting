@@ -7,6 +7,8 @@ import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
 import { hasActiveClubSubscription, CLUB_PLAN } from "@/lib/subscription";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Клуб выпускниц — Воронцова Консалтинг",
     description:

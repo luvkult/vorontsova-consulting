@@ -7,6 +7,8 @@ import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
 import { isLessonUnlocked, lessonUnlockDate, daysUntilUnlock } from "@/lib/drip";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const course = await prisma.course.findUnique({ where: { slug }, select: { title: true } });

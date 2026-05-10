@@ -8,6 +8,8 @@ import BookingCancelButton from "@/components/booking/BookingCancelButton";
 import WherebyEmbed from "@/components/booking/WherebyEmbed";
 import { formatSlotRange, isSlotLive } from "@/lib/slot-format";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Мои встречи — Воронцова Консалтинг",
 };

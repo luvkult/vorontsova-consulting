@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db";
 import ThreadModerationRow from "@/components/admin/ThreadModerationRow";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Форум — Админка" };
 
 export default async function AdminForumPage() {

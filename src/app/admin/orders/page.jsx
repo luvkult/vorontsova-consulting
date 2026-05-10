@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db";
 import RefundButton from "@/components/admin/RefundButton";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Заказы — Админка" };
 
 const formatRub = (rub) =>

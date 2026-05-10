@@ -4,6 +4,8 @@ import { prisma } from "@/lib/db";
 import SequenceStepForm from "@/components/admin/SequenceStepForm";
 import DeleteStepButton from "@/components/admin/DeleteStepButton";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Цепочка — Админка" };
 
 export default async function SequenceDetailPage({ params }) {

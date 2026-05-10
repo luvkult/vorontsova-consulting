@@ -5,6 +5,8 @@ import { getSession } from "@/lib/auth-helpers";
 import AuthShell from "@/components/auth/AuthShell";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const course = await prisma.course.findUnique({ where: { slug }, select: { title: true } });

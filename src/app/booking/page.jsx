@@ -5,6 +5,8 @@ import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
 import SlotCard from "@/components/booking/SlotCard";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Запись на встречу — Воронцова Консалтинг",
     description: "Свободные окна для 1-на-1 встреч с менторами школы.",

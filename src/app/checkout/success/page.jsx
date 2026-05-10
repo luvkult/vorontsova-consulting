@@ -5,6 +5,8 @@ import AuthShell from "@/components/auth/AuthShell";
 import { markPurchasePaidMock } from "@/lib/actions/checkout";
 import { yookassaConfigured } from "@/lib/yookassa";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Оплата прошла — Воронцова Консалтинг",
     description: "Спасибо за покупку курса в школе Воронцова Консалтинг.",

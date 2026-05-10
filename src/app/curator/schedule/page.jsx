@@ -7,6 +7,8 @@ import PageHero from "@/components/layout/PageHero";
 import BookingCancelButton from "@/components/booking/BookingCancelButton";
 import { formatSlotRange } from "@/lib/slot-format";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Расписание встреч — Воронцова Консалтинг",
 };

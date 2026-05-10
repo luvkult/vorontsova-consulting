@@ -4,6 +4,8 @@ import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
 import { CourseJsonLd, BreadcrumbsJsonLd } from "@/components/seo/JsonLd";
 
+export const dynamic = "force-dynamic";
+
 const formatPrice = (rub) => new Intl.NumberFormat("ru-RU").format(rub) + " ₽";
 const formatDuration = (days) => {
     if (days <= 31) return `${days} дн.`;

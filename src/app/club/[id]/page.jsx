@@ -9,6 +9,8 @@ import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
 import CommentForm from "@/components/club/CommentForm";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
     const { id } = await params;
     const t = await prisma.clubThread.findUnique({ where: { id }, select: { title: true } });

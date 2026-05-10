@@ -7,6 +7,8 @@ import PageHero from "@/components/layout/PageHero";
 import CancelSubscriptionButton from "@/components/club/CancelSubscriptionButton";
 import { CLUB_PLAN } from "@/lib/subscription";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Подписка на клуб — Воронцова Консалтинг",
 };

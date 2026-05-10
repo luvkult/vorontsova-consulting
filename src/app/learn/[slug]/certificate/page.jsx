@@ -4,6 +4,8 @@ import { prisma } from "@/lib/db";
 import { requireAuth } from "@/lib/auth-helpers";
 import PrintButton from "@/components/learn/PrintButton";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Сертификат — Воронцова Консалтинг",
 };

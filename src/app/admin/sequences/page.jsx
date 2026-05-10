@@ -3,6 +3,8 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import SequenceCreateForm from "@/components/admin/SequenceCreateForm";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Email-цепочки — Админка" };
 
 export default async function AdminSequencesPage() {

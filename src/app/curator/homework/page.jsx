@@ -4,6 +4,8 @@ import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
 import HomeworkReviewCard from "@/components/learn/HomeworkReviewCard";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Домашки на проверку — Воронцова Консалтинг",
 };

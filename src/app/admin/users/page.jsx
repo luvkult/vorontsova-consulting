@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db";
 import UserRow from "@/components/admin/UserRow";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Пользователи — Админка" };
 
 export default async function AdminUsersPage({ searchParams }) {

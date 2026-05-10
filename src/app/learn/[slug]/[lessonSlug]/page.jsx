@@ -10,6 +10,8 @@ import LessonPlayer from "@/components/learn/LessonPlayer";
 import HomeworkForm from "@/components/learn/HomeworkForm";
 import { isLessonUnlocked, lessonUnlockDate } from "@/lib/drip";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
     const { slug, lessonSlug } = await params;
     const lesson = await prisma.lesson.findFirst({
