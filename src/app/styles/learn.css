@@ -81,8 +81,18 @@
     background: #000000;
     border-radius: 18px;
     overflow: hidden;
+    /* Reels uploaded from Instagram are 9:16 vertical; plain mp4 lectures
+       come in 16:9. Center the player and cap height so a vertical clip
+       doesn't take a full 1500px on desktop. */
+    display: flex;
+    justify-content: center;
 }
-.lesson-player mux-player { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.lesson-player mux-player {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+    /* Mux Player respects its source aspect-ratio when no fixed AR is forced. */
+}
 .lesson-player__skeleton {
     aspect-ratio: 16 / 9;
     background: linear-gradient(120deg, #f6f3ef, #ecebe8, #f6f3ef);
