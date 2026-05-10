@@ -43,9 +43,11 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, reason: "json" }, { status: 400 });
   }
+  console.info(`[yookassa webhook] event=${body?.event} id=${body?.object?.id} status=${body?.object?.status} metadata=${JSON.stringify(body?.object?.metadata ?? {})}`);
   const externalId = body?.object?.id;
   const eventType = body?.event;
   if (!externalId || !eventType) {
+    console.warn(`[yookassa webhook] bad shape: ${JSON.stringify(body).slice(0, 200)}`);
     return NextResponse.json({ ok: false, reason: "shape" }, { status: 400 });
   }
 
