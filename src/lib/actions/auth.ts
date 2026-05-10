@@ -46,7 +46,12 @@ const passwordSchema = z
 const phoneSchema = z
   .string()
   .optional()
-  .transform((v) => (v ? v.replace(/[^\d+]/g, "") : v))
+  .transform((v) => {
+    if (!v) return v;
+    const cleaned = v.replace(/[^\d+]/g, "");
+    // "+7" alone (placeholder echo) → treat as empty.
+    return cleaned === "+7" || cleaned === "+" || cleaned === "" ? undefined : cleaned;
+  })
   .refine(
     (v) => !v || /^\+?7\d{10}$/.test(v),
     "Телефон в формате +7 (___) ___-__-__",

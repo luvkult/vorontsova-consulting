@@ -263,11 +263,17 @@
     .card-sticker.sticker-hand { width: 90px; --sticker-tilt: -5deg; }
     .card-sticker.sticker-heart { width: 96px; --sticker-tilt: 3deg; }
 
-    /* MotionCards (heading + cards block) — mobile vertical stack with proper spacing. */
+    /* MotionCards (heading + cards block) — mobile vertical stack with proper spacing.
+       Top tight: HorizontalWords above already pads itself; we don't double-air. */
     .motion-cards-wrapper,
     .motion-card-section {
-        padding: 60px 16px 80px;
+        padding: 32px 16px 80px;
         overflow: visible;
+    }
+    /* HorizontalWords pinned block is 100vh on mobile too; trim its tail to
+       avoid an empty gap before MotionCards starts. */
+    .horizontal-words-section {
+        height: 88vh;
     }
 
     .motion-card__heading {

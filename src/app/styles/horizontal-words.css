@@ -3,11 +3,11 @@
 .horizontal-words-section {
     position: relative;
     width: 100%;
-    /* Keep section nicely sized so it takes up full viewport */
-    height: 100vh;
+    /* Slightly less than 100vh — pinned scroll controls timing on its own,
+       and full-vh leaves a visible gap before MotionCards on tall screens. */
+    height: 92vh;
     background-color: var(--bg-color);
     overflow: hidden;
-    /* Removed flex to control absolute positioning manually */
 }
 
 /* User provided CSS */

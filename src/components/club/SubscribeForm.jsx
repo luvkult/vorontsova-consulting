@@ -11,7 +11,17 @@ export default function SubscribeForm({ amountRub }) {
 
     return (
         <form action={action} className="auth-form" noValidate>
-            <fieldset className="auth-form__consents" style={{ gap: 14 }}>
+            {state?.error ? <div className="auth-form__alert auth-form__alert--err" role="alert">{state.error}</div> : null}
+
+            <button type="submit" className="auth-form__submit" disabled={pending}>
+                {pending ? "Готовим оплату…" : `Оплатить ${amountRub} ₽ и присоединиться`}
+            </button>
+
+            <p className="auth-form__hint">
+                Безопасная оплата через ЮKassa. Электронный чек придёт на email сразу после списания.
+            </p>
+
+            <fieldset className="auth-form__consents" style={{ gap: 10, marginTop: 8 }}>
                 <legend className="visually-hidden">Согласия</legend>
 
                 <label className="auth-form__consent">
@@ -23,26 +33,14 @@ export default function SubscribeForm({ amountRub }) {
                 </label>
                 {state?.fieldErrors?.consent ? <small className="auth-form__field-error">{state.fieldErrors.consent}</small> : null}
 
-                <label className="auth-form__consent" style={{ background: "rgba(207, 32, 93, 0.06)", padding: 12, borderRadius: 12 }}>
+                <label className="auth-form__consent">
                     <input type="checkbox" name="consentRecurring" required />
                     <span>
-                        <strong>Согласна на регулярное списание</strong> {amountRub} ₽ каждые 30 дней с привязанной карты.
-                        Подписку можно отменить в любой момент в личном кабинете — после отмены доступ сохранится
-                        до конца оплаченного периода.
+                        Согласна на ежемесячное списание {amountRub} ₽ с правом отмены в один клик.
                     </span>
                 </label>
                 {state?.fieldErrors?.consentRecurring ? <small className="auth-form__field-error">{state.fieldErrors.consentRecurring}</small> : null}
             </fieldset>
-
-            {state?.error ? <div className="auth-form__alert auth-form__alert--err" role="alert">{state.error}</div> : null}
-
-            <button type="submit" className="auth-form__submit" disabled={pending}>
-                {pending ? "Готовим оплату…" : `Оплатить ${amountRub} ₽ и присоединиться`}
-            </button>
-
-            <p className="auth-form__hint">
-                Безопасная оплата через ЮKassa. Электронный чек придёт на email сразу после списания.
-            </p>
         </form>
     );
 }

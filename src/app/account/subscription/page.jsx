@@ -72,6 +72,10 @@ export default async function SubscriptionPage() {
                                 </div>
                             ) : sub.status === "ACTIVE" || sub.status === "PAST_DUE" ? (
                                 <CancelSubscriptionButton />
+                            ) : sub.status === "INCOMPLETE" ? (
+                                <Link href="/club/subscribe" className="auth-form__submit" style={{ display: "inline-block", maxWidth: 280 }}>
+                                    Завершить оплату
+                                </Link>
                             ) : sub.status === "EXPIRED" || sub.status === "CANCELED" ? (
                                 <Link href="/club/subscribe" className="auth-form__submit" style={{ display: "inline-block", maxWidth: 280 }}>
                                     Возобновить

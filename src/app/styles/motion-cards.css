@@ -2,7 +2,8 @@
 .motion-card-section {
     position: relative;
     width: 100%;
-    padding: 120px 60px 100px;
+    /* Tight top — HorizontalWords above is a 100vh pinned block, no extra air. */
+    padding: 56px 60px 100px;
     text-align: center;
     overflow: hidden;
     z-index: 1;

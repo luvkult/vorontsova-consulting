@@ -45,6 +45,11 @@ export default function PhoneInput({ id, name, defaultValue = "", required, "ari
             onFocus={(e) => {
                 if (!e.target.value) setValue("+7");
             }}
+            // If user focused but typed nothing, clear the lone "+7" so optional
+            // fields stay truly optional and don't trip the server-side regex.
+            onBlur={() => {
+                if (value === "+7") setValue("");
+            }}
             required={required}
             aria-describedby={describedBy}
         />

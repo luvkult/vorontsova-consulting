@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { requireAuth } from "@/lib/auth-helpers";
@@ -22,13 +21,6 @@ export default async function SubscribePage() {
             prefix={`${CLUB_PLAN.amountRub} ₽`}
             accent="в месяц"
             lead="Закрытый форум, ежемесячные встречи с экспертами, нетворкинг с выпускницами школы."
-            footer={
-                <span>
-                    Согласно ФЗ-376 от 15.10.2025 — подписку можно отменить в один клик в{" "}
-                    <Link href="/account/subscription" className="auth-form__link">личном кабинете</Link>.
-                    После отмены доступ останется до конца оплаченного периода.
-                </span>
-            }
         >
             <SubscribeForm amountRub={CLUB_PLAN.amountRub} />
         </AuthShell>
