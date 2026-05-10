@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 
 import { prisma } from "@/lib/db";
 
-// Generated as /sitemap.xml. Includes only publicly indexable pages — admin,
-// account, learn, curator, club detail, booking detail are explicitly disallowed
-// in robots.ts and excluded here.
+// Force dynamic — needs live DB at request time, not build time.
+export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = (process.env.NEXT_PUBLIC_APP_URL ?? "https://vorontsova-consulting.ru").replace(/\/$/, "");
   const now = new Date();
@@ -22,10 +23,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/sign-up`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  const courses = await prisma.course.findMany({
-    where: { isPublished: true },
-    select: { slug: true, updatedAt: true },
-  });
+  let courses: { slug: string; updatedAt: Date }[] = [];
+  try {
+    courses = await prisma.course.findMany({
+      where: { isPublished: true },
+      select: { slug: true, updatedAt: true },
+    });
+  } catch {
+    // Build-time placeholder DB unreachable — return static entries only.
+  }
   const courseEntries: MetadataRoute.Sitemap = courses.map((c) => ({
     url: `${base}/courses/${c.slug}`,
     lastModified: c.updatedAt,
