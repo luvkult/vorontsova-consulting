@@ -71,6 +71,11 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+    /* Italic ascender on Marck Script overflows the glyph bbox; padding +
+       inline-block keep clipped fill from cutting the trailing «₽». */
+    display: inline-block;
+    padding-right: 0.18em;
+    line-height: 1.1;
 }
 
 .auth-shell__lead {
