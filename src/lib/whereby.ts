@@ -26,6 +26,10 @@ export type CreateMeetingResult = {
 
 export async function createMeeting(args: CreateMeetingArgs): Promise<CreateMeetingResult> {
   if (!wherebyConfigured) {
+    // Mock URL is intentional in dev; in production it would 404 on Whereby.
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("[whereby] WHEREBY_API_KEY is not set on the server");
+    }
     const id = `mock_meeting_${args.startAt.getTime()}`;
     return {
       meetingId: id,
