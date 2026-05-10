@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
       { pathname: "/**", search: "?**" },
     ],
   },
+  experimental: {
+    serverActions: {
+      // Lock origins so a stale tab can't replay actions to another host.
+      allowedOrigins: ["consulting.renvix.net", "localhost:3000"],
+    },
+  },
 };
 
 export default nextConfig;

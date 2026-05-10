@@ -129,9 +129,13 @@ export async function signInAction(_prev: AuthState, fd: FormData): Promise<Auth
 
   const parsed = signInSchema.safeParse({ email, password: fd.get("password") });
   if (!parsed.success) {
+    const fieldErrors = Object.fromEntries(
+      parsed.error.issues.map((i) => [String(i.path[0]), i.message]),
+    );
+    const list = Object.values(fieldErrors).filter(Boolean);
     return {
-      error: "Проверьте поля",
-      fieldErrors: Object.fromEntries(parsed.error.issues.map((i) => [i.path[0], i.message])),
+      error: list.length === 1 ? list[0] : `Проверьте поля: ${list.join(" · ")}`,
+      fieldErrors,
       challengeRequired: challenge,
       values: echo,
     };
@@ -237,13 +241,15 @@ export async function signUpAction(_prev: AuthState, fd: FormData): Promise<Auth
     if (parsed.error.issues.some((i) => i.path[0] === "hp")) {
       return { error: "Не удалось создать аккаунт" };
     }
+    const fieldErrors = Object.fromEntries(
+      parsed.error.issues
+        .filter((i) => i.path[0] !== "hp")
+        .map((i) => [String(i.path[0]), i.message]),
+    );
+    const list = Object.values(fieldErrors).filter(Boolean);
     return {
-      error: "Проверьте поля",
-      fieldErrors: Object.fromEntries(
-        parsed.error.issues
-          .filter((i) => i.path[0] !== "hp")
-          .map((i) => [i.path[0], i.message]),
-      ),
+      error: list.length === 1 ? list[0] : `Проверьте поля: ${list.join(" · ")}`,
+      fieldErrors,
       values: echo,
     };
   }
@@ -512,9 +518,13 @@ export async function resetPasswordAction(
     password: fd.get("password"),
   });
   if (!parsed.success) {
+    const fieldErrors = Object.fromEntries(
+      parsed.error.issues.map((i) => [String(i.path[0]), i.message]),
+    );
+    const list = Object.values(fieldErrors).filter(Boolean);
     return {
-      error: "Проверьте поля",
-      fieldErrors: Object.fromEntries(parsed.error.issues.map((i) => [i.path[0], i.message])),
+      error: list.length === 1 ? list[0] : `Проверьте поля: ${list.join(" · ")}`,
+      fieldErrors,
     };
   }
 
