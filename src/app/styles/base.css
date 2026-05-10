@@ -71,6 +71,16 @@ html {
     cursor: url("/cursors/default.svg") 2 0, auto;
 }
 
+/* While the splash cover is visible we lock scroll so the user can't drag
+   the underlying page through the loader. TransitionScribble removes the
+   class once the intro scribble finishes. */
+html.is-splashing,
+body.is-splashing {
+    overflow: hidden !important;
+    height: 100%;
+    touch-action: none;
+}
+
 body {
     background-color: var(--bg-color);
     font-family: var(--font-manrope), system-ui, sans-serif;

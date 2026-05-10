@@ -6,6 +6,7 @@ import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
 import SignOutButton from "@/components/auth/SignOutButton";
 import ProfileForm from "@/components/auth/ProfileForm";
+import PasswordForm from "@/components/auth/PasswordForm";
 import { hasActiveClubSubscription } from "@/lib/subscription";
 
 export const dynamic = "force-dynamic";
@@ -81,6 +82,11 @@ async function AdminHome({ name, me }) {
                 </div>
 
                 <div style={{ marginTop: 32 }}>
+                    <h3 className="page-section__heading" style={{ fontSize: "1.4rem" }}>Сменить пароль</h3>
+                    <PasswordForm />
+                </div>
+
+                <div style={{ marginTop: 32 }}>
                     <SignOutButton />
                 </div>
             </section>
@@ -126,6 +132,11 @@ async function CuratorHome({ name, me, userId }) {
                 <div style={{ marginTop: 48 }}>
                     <h3 className="page-section__heading" style={{ fontSize: "1.4rem" }}>Профиль</h3>
                     <ProfileForm defaultName={me?.name ?? ""} defaultImage={me?.image ?? ""} />
+                </div>
+
+                <div style={{ marginTop: 32 }}>
+                    <h3 className="page-section__heading" style={{ fontSize: "1.4rem" }}>Сменить пароль</h3>
+                    <PasswordForm />
                 </div>
 
                 <div style={{ marginTop: 32 }}>
@@ -220,6 +231,11 @@ async function StudentHome({ name, me, userId }) {
                 <div style={{ marginTop: 48 }}>
                     <h3 className="page-section__heading" style={{ fontSize: "1.4rem" }}>Профиль</h3>
                     <ProfileForm defaultName={me?.name ?? ""} defaultImage={me?.image ?? ""} />
+                </div>
+
+                <div style={{ marginTop: 32 }}>
+                    <h3 className="page-section__heading" style={{ fontSize: "1.4rem" }}>Сменить пароль</h3>
+                    <PasswordForm />
                 </div>
 
                 <div style={{ marginTop: 32 }}>

@@ -86,15 +86,23 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="ru" className={`${manrope.variable} ${unbounded.variable} ${marckScript.variable}`}>
+        <html lang="ru" className={`is-splashing ${manrope.variable} ${unbounded.variable} ${marckScript.variable}`}>
             <head>
                 {/* Preconnect to Unsplash so the testimonials marquee photos
                     finish DNS+TLS handshake during initial paint instead of
                     blocking the first frame on mobile. */}
                 <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
                 <link rel="dns-prefetch" href="https://images.unsplash.com" />
+                {/* Mirror is-splashing onto <body> as soon as JS parses, so the
+                    body-scoped CSS rule (touch-action: none) kicks in even
+                    before React hydrates. */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: "document.body && document.body.classList.add('is-splashing');",
+                    }}
+                />
             </head>
-            <body>
+            <body className="is-splashing">
                 {/* Initial preloader cover — server-rendered with inline styles so it's visible
                     on first paint, before global CSS loads. TransitionScribble fades it out
                     after the intro scribble animation completes. */}

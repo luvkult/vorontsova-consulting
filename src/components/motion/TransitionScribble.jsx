@@ -97,6 +97,9 @@ export default function TransitionScribble() {
                         splashCover.style.pointerEvents = 'none';
                         splashCover.style.opacity = '0';
                     }
+                    // Re-enable scrolling once the intro splash is gone.
+                    document.documentElement.classList.remove('is-splashing');
+                    document.body.classList.remove('is-splashing');
                 }
             });
 
