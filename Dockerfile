@@ -19,12 +19,13 @@ RUN apk add --no-cache libc6-compat openssl
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Prisma client generated before `next build` — server code imports it.
-RUN npx prisma generate
-
+# Build-time placeholder — Prisma 7 reads DATABASE_URL via prisma.config.ts
+# on `prisma generate` and Next 16 instantiates Prisma client during page-data
+# collection. Real URL is injected at runtime by docker-compose.
 ENV NEXT_TELEMETRY_DISABLED=1
-# Build-time placeholder — real DATABASE_URL injected at runtime.
 ENV DATABASE_URL=postgresql://build:build@localhost:5432/build?schema=public
+
+RUN npx prisma generate
 RUN npm run build
 
 # ─── 3. runner ──────────────────────────────────────────────────────────────
