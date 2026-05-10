@@ -32,20 +32,23 @@ tests/
     └── seo.spec.ts             # sitemap, robots, JSON-LD, /api/health
 ```
 
-## Что покрыто (51 тест)
+## Что покрыто (70+ тестов)
 
-### Unit (37)
+### Unit (51)
 - **drip-content** — пять кейсов unlock-логики: `unlockBaseAt = null` → бесконечно, `dripDays=0` → мгновенно, точная граница на дату разблокировки, отсчёт оставшихся дней.
 - **ЮKassa webhook IP** — 6 кейсов CIDR-проверки + dev escape-hatch `YOOKASSA_ALLOW_ANY_IP=true`. IPv4-mapped IPv6 нормализация. Малформированные адреса не падают.
 - **slot-format** — формат русских дат/времени в TZ Asia/Vladivostok, граничные кейсы `isSlotLive` (-15 мин ↔ +duration) и `isSlotInPast`.
 - **auth-tokens** — длина и формат 64-hex токенов, детерминизм `hashToken`, отсутствие коллизий, 6-digit код с ведущими нулями (200 итераций), уникальность последовательных токенов.
 - **rate-limit** — пропускает до лимита, блокирует limit+1, окно скользит по времени, разные ключи изолированы.
 - **yookassa client** — mock-fallback при пустых credentials, real-path с замоканным fetch, уникальный Idempotence-Key на каждый POST, корректный формат `amount.value` (2 десятичных знака), throw на 5xx.
+- **subscription** — `CLUB_PLAN` контракт (id, periodDays, amountRub), `nextPeriodEnd` = start + N дней, не мутирует входной Date.
+- **markdown-html** — рендер заголовков H1-H3, bullet/ordered lists, bold/italic/code, ссылок, blockquote, hr; XSS-escape сырых `<script>` тегов.
 
-### E2E (14)
+### E2E (19)
 - **marketing** — главная (h1 brand-statement), `/courses` (3 опубликованные программы), переход на детальную страницу курса, `/contacts` с consent ФЗ-152, smoke `/about /club /legal/{privacy,terms}`.
 - **auth** — `/account` без сессии → 307 → `/sign-in?callbackUrl=…` (proxy.ts gate), `/sign-in` имеет email+password input'ы, `/sign-up` имеет ФЗ-152 consent unchecked-by-default, admin-логин полным циклом до `/admin`.
 - **seo** — sitemap.xml содержит курсы + лид-магниты, robots.txt запрещает админ/api/account, главная отдаёт Organization+WebSite JSON-LD, детальная страница курса — Course+BreadcrumbList JSON-LD, `/api/health` отвечает `{ok:true}`.
+- **role-guards** — `/admin /curator/* /account` редиректят неавторизованного на `/sign-in`, admin-flow логин → доступ к `/admin/courses` с CRUD-страницей.
 
 ## Что осознанно НЕ покрыто
 
