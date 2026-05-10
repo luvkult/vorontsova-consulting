@@ -29,8 +29,6 @@ export default function Hero() {
         const xTo = gsap.quickTo(bubble, 'x', { duration: 0.5, ease: 'power3' });
         const yTo = gsap.quickTo(bubble, 'y', { duration: 0.5, ease: 'power3' });
 
-        // Bubble hides ONLY on these interactive elements; everywhere else over
-        // the hero (incl. corners and navbar transparent zones) it stays visible.
         const EXCLUDE = '.nav-left, .nav-right, .logo-link, .logo-truus, .auth-pill, .vimeo-hero__cta-btn, .vimeo-hero__btn';
 
         let visible = false;
@@ -46,6 +44,35 @@ export default function Hero() {
             gsap.killTweensOf(bubble, 'opacity,scale,rotation');
             gsap.to(bubble, { opacity: 0, scale: 0, rotation: -30, duration: 0.3, ease: 'sine.inOut' });
         };
+
+        // Touch devices have no real cursor — the desktop "follow + auto-show"
+        // pattern leaves a stray bubble parked on the screen after every tap.
+        // On touch we instead flash the bubble for ~1.2s on tap and hide it.
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        if (!isFinePointer) {
+            let hideTimer;
+            const onTap = (e) => {
+                const rect = hero.getBoundingClientRect();
+                const point = e.changedTouches?.[0] ?? e;
+                const x = point.clientX;
+                const y = point.clientY;
+                if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) return;
+                if (e.target.closest(EXCLUDE)) return;
+                xTo(x + 13);
+                yTo(y - 43);
+                show();
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(hide, 1200);
+            };
+            hero.addEventListener('touchend', onTap, { passive: true });
+            hero.addEventListener('click', onTap);
+            return () => {
+                clearTimeout(hideTimer);
+                hero.removeEventListener('touchend', onTap);
+                hero.removeEventListener('click', onTap);
+            };
+        }
 
         const onMove = (e) => {
             xTo(e.clientX + 13);
