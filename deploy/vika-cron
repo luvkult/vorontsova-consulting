@@ -13,3 +13,6 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
 # Email sequences — daily at 04:30
 30 4 * * * www-data curl -fsS -m 300 -H "Authorization: Bearer ${CRON_SECRET}" https://consulting.renvix.net/api/cron/email-sequences >> /var/log/vika-cron.log 2>&1
+
+# Cleanup stale temporary records — daily at 03:00 (Vladivostok)
+0 3 * * * www-data curl -fsS -m 300 -H "Authorization: Bearer ${CRON_SECRET}" https://consulting.renvix.net/api/cron/cleanup >> /var/log/vika-cron.log 2>&1

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import RefundButton from "@/components/admin/RefundButton";
+import MarkPaidButton from "@/components/admin/MarkPaidButton";
 
 export const dynamic = "force-dynamic";
 
@@ -74,6 +75,12 @@ export default async function AdminOrdersPage({ searchParams }) {
                             </td>
                             <td>
                                 {o.status === "PAID" ? <RefundButton purchaseId={o.id} /> : null}
+                                {o.status === "PENDING" ? <MarkPaidButton purchaseId={o.id} /> : null}
+                                {o.paidOutOfBand ? (
+                                    <span style={{ display: "block", marginTop: 4, fontSize: "0.78rem", color: "#6b6766" }}>
+                                        вручную
+                                    </span>
+                                ) : null}
                             </td>
                         </tr>
                     ))}

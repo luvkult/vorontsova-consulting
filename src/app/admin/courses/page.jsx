@@ -12,16 +12,19 @@ const formatRub = (rub) =>
 export default async function AdminCoursesPage() {
     const courses = await prisma.course.findMany({
         orderBy: { createdAt: "desc" },
-        include: {
-            _count: { select: { lessons: true, purchases: true } },
-        },
+        include: { _count: { select: { lessons: true, purchases: true } } },
     });
 
     return (
         <>
-            <header className="admin-page__head">
-                <h1 className="admin-page__title">Курсы</h1>
-                <p className="admin-page__lead">Управление каталогом и публикацией.</p>
+            <header className="admin-page__head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
+                <div>
+                    <h1 className="admin-page__title">Курсы</h1>
+                    <p className="admin-page__lead">Управление каталогом, ценами и публикацией.</p>
+                </div>
+                <Link href="/admin/courses/new" className="auth-form__submit" style={{ alignSelf: "flex-start" }}>
+                    + Новый курс
+                </Link>
             </header>
             <table className="admin-table">
                 <thead>
@@ -38,7 +41,7 @@ export default async function AdminCoursesPage() {
                     {courses.map((c) => (
                         <tr key={c.id}>
                             <td>
-                                <Link href={`/courses/${c.slug}`} className="auth-form__link">{c.title}</Link>
+                                <Link href={`/admin/courses/${c.id}`} className="auth-form__link">{c.title}</Link>
                             </td>
                             <td><code>{c.slug}</code></td>
                             <td>{formatRub(c.priceRub)}</td>
@@ -53,9 +56,11 @@ export default async function AdminCoursesPage() {
                     ))}
                 </tbody>
             </table>
-            <p style={{ color: "#6b6766", marginTop: 16, fontSize: "0.9rem" }}>
-                Создание/редактирование курсов и уроков — через Prisma Studio (<code>npm run db:studio</code>) либо seed-скрипт. Полный CRUD-UI добавим в Phase L при необходимости.
-            </p>
+            {courses.length === 0 ? (
+                <p style={{ color: "#6b6766", marginTop: 24, fontSize: "0.95rem" }}>
+                    Курсов пока нет. Создайте первый — кнопка справа сверху.
+                </p>
+            ) : null}
         </>
     );
 }

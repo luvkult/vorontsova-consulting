@@ -391,6 +391,13 @@ model CoursePurchase {
   unlockBaseAt  DateTime?
   paidAt        DateTime?
   expiresAt     DateTime?
+  // Manual-paid bookkeeping (Stripe `paid_out_of_band` pattern). Set when an
+  // admin marks the purchase paid without a real ЮKassa transaction —
+  // separates legitimate gateway payments from bookkeeping overrides for
+  // audit and refund flows.
+  paidOutOfBand Boolean        @default(false)
+  paidByAdminId String?
+  paidNote      String?        @db.Text
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 

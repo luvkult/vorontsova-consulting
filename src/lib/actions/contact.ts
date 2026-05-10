@@ -54,7 +54,7 @@ export async function submitContactForm(
     // Notify the school inbox (graceful mock if Resend key absent).
     try {
         await sendEmail({
-            to: process.env.RESEND_FROM ?? "noreply@vorontsova-consulting.ru",
+            to: process.env.ADMIN_NOTIFICATION_EMAIL ?? "hello@vorontsova-consulting.ru",
             subject: `Новое обращение с сайта: ${name}`,
             html: `<p><b>${name}</b> &lt;${email}&gt;</p><p>${message.replace(/\n/g, "<br/>")}</p>`,
             text: `${name} <${email}>\n\n${message}`,

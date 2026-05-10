@@ -89,7 +89,7 @@ export async function createLeadInquiryAction(
 
   // Notify Maria — fire-and-forget, never blocks the user.
   void sendEmail({
-    to: process.env.RESEND_FROM ?? "hello@vorontsova-consulting.ru",
+    to: process.env.ADMIN_NOTIFICATION_EMAIL ?? "hello@vorontsova-consulting.ru",
     subject: `Новая заявка от ${parsed.data.name}`,
     html: `<p><strong>${parsed.data.name}</strong> просит подобрать программу.</p>
            <p>Контакт: <strong>${parsed.data.contact}</strong></p>
