@@ -263,3 +263,93 @@
     .admin-table { font-size: 0.82rem; }
     .admin-table th, .admin-table td { padding: 8px 10px; }
 }
+
+/* ─── Rich-text editor (TipTap) — admin lesson/course bodies ──────── */
+.rich-editor {
+    border: 1px solid #d8d2cc;
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+}
+.rich-editor__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+    border-bottom: 1px solid #ece7e2;
+    background: #faf7f4;
+}
+.rich-editor__toolbar button {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: 0.9rem;
+    color: var(--color-dark);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.rich-editor__toolbar button:hover { background: #f0eae3; }
+.rich-editor__toolbar button.is-active { background: #ece1e6; border-color: #cf205d; color: #cf205d; }
+.rich-editor__toolbar button:disabled { opacity: 0.4; cursor: not-allowed; }
+.rich-editor__sep {
+    display: inline-block;
+    width: 1px;
+    background: #ece7e2;
+    margin: 4px 4px;
+    align-self: stretch;
+}
+.rich-editor__content { padding: 14px 16px; }
+.rich-editor__doc {
+    outline: none;
+    min-height: inherit;
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-dark);
+}
+.rich-editor__doc.ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    color: #b6aea6;
+    pointer-events: none;
+    height: 0;
+}
+.rich-editor__doc h1 { font-size: 1.5rem; font-weight: 800; margin: 16px 0 8px; }
+.rich-editor__doc h2 { font-size: 1.25rem; font-weight: 800; margin: 14px 0 6px; }
+.rich-editor__doc h3 { font-size: 1.08rem; font-weight: 700; margin: 12px 0 4px; }
+.rich-editor__doc p { margin: 8px 0; }
+.rich-editor__doc ul, .rich-editor__doc ol { padding-left: 24px; margin: 8px 0; }
+.rich-editor__doc li { margin: 4px 0; }
+.rich-editor__doc blockquote { border-left: 3px solid #cf205d; padding-left: 14px; color: #6b6766; margin: 12px 0; font-style: italic; }
+.rich-editor__doc a { color: #cf205d; text-decoration: underline; }
+.rich-editor__doc code { background: #f5efe9; padding: 1px 6px; border-radius: 4px; font-family: ui-monospace, "SF Mono", monospace; font-size: 0.92em; }
+.rich-editor__doc hr { border: none; border-top: 1px solid #ece7e2; margin: 16px 0; }
+.rich-editor__doc strong { font-weight: 700; }
+.rich-editor__hint {
+    display: block;
+    padding: 8px 14px 10px;
+    color: #8e857e;
+    font-size: 0.78rem;
+    background: #faf7f4;
+    border-top: 1px solid #ece7e2;
+}
+.rich-editor__hint code {
+    background: #ece7e2;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.92em;
+}
+.rich-editor--loading {
+    background: #faf7f4;
+    border: 1px solid #ece7e2;
+    border-radius: 12px;
+}

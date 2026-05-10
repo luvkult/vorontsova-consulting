@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { useRouter } from "next/navigation";
 import { upsertCourseAction, deleteCourseAction } from "@/lib/actions/admin";
+import RichEditor from "@/components/admin/RichEditor";
 
 export default function CourseForm({ initial }) {
     const [state, formAction, pending] = useActionState(upsertCourseAction, null);
@@ -59,14 +60,12 @@ export default function CourseForm({ initial }) {
             </label>
 
             <label className="auth-form__field">
-                <span className="auth-form__label">Полное описание (Markdown — для страницы курса)</span>
-                <textarea
+                <span className="auth-form__label">Полное описание (для страницы курса)</span>
+                <RichEditor
                     name="fullDescription"
-                    rows={10}
-                    className="auth-form__input"
                     defaultValue={initial?.fullDescription ?? ""}
-                    required
-                    style={{ resize: "vertical", minHeight: 240, fontFamily: "var(--font-manrope), monospace" }}
+                    placeholder="Что внутри программы, кому подходит, какие результаты…"
+                    minHeight={260}
                 />
                 {state?.fieldErrors?.fullDescription ? <small className="auth-form__field-error">{state.fieldErrors.fullDescription}</small> : null}
             </label>

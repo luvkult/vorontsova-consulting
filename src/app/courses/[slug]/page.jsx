@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ReactMarkdown from "react-markdown";
 import { prisma } from "@/lib/db";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
@@ -51,9 +52,7 @@ export default async function CourseDetailPage({ params }) {
             <div className="course-detail">
                 <div className="course-detail__layout">
                     <div className="course-detail__about">
-                        {course.fullDescription.split("\n").filter(Boolean).map((para, i) => (
-                            <p key={i}>{para}</p>
-                        ))}
+                        <ReactMarkdown>{course.fullDescription}</ReactMarkdown>
                         <div className="course-detail__lessons">
                             <h2 className="course-detail__lessons-title">Программа курса</h2>
                             <ol className="lesson-list">

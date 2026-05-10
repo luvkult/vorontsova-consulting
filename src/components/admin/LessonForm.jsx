@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { upsertLessonAction } from "@/lib/actions/admin";
+import RichEditor from "@/components/admin/RichEditor";
 
 export default function LessonForm({ courseId, initial, suggestedOrderIndex = 0 }) {
     const [state, formAction, pending] = useActionState(upsertLessonAction, null);
@@ -51,18 +52,13 @@ export default function LessonForm({ courseId, initial, suggestedOrderIndex = 0 
             </label>
 
             <label className="auth-form__field">
-                <span className="auth-form__label">Содержание (Markdown)</span>
-                <textarea
+                <span className="auth-form__label">Содержание урока</span>
+                <RichEditor
                     name="contentMd"
-                    rows={14}
-                    className="auth-form__input"
                     defaultValue={initial?.contentMd ?? ""}
-                    required
-                    style={{ resize: "vertical", minHeight: 320, fontFamily: "ui-monospace, 'SF Mono', monospace", fontSize: "0.92rem" }}
+                    placeholder="Напишите урок: заголовки, списки, ссылки…"
+                    minHeight={360}
                 />
-                <small style={{ color: "#6b6766", marginTop: 4 }}>
-                    Поддерживаются заголовки (# ## ###), списки, ссылки [текст](url), bold/italic.
-                </small>
                 {state?.fieldErrors?.contentMd ? <small className="auth-form__field-error">{state.fieldErrors.contentMd}</small> : null}
             </label>
 
