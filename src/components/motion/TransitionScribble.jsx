@@ -196,10 +196,20 @@ export default function TransitionScribble() {
         // Auto-run on first paint as preloader scribble — fades splash cover when complete.
         const timer = setTimeout(() => runScribbleAnimation(null, { initial: true }), 50);
 
+        // Failsafe: even if the scribble timeline never reaches onComplete
+        // (extension blocks GSAP, low-perf device, route remount during
+        // animation), unlock scroll after a generous timeout so the page
+        // is never permanently frozen behind an invisible loader.
+        const scrollSafetyTimer = setTimeout(() => {
+            document.documentElement.classList.remove('is-splashing');
+            document.body.classList.remove('is-splashing');
+        }, 6000);
+
         return () => {
             if (logoEl) logoEl.removeEventListener('click', runScribbleAnimation);
             document.removeEventListener('click', onAnchorClick, true);
             clearTimeout(timer);
+            clearTimeout(scrollSafetyTimer);
         };
     }, [router]);
 
