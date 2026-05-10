@@ -454,3 +454,74 @@
     .account-purchases { grid-template-columns: 1fr; }
     .account-purchase__meta { grid-template-columns: 1fr 1fr; }
 }
+
+/* ─── Account dashboard tiles (admin / curator / student stats) ────── */
+.account-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.account-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    background: linear-gradient(180deg, #fff 0%, #faf7f4 100%);
+    border: 1px solid #ece7e2;
+    border-radius: 16px;
+}
+.account-stat__num {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-dark);
+    letter-spacing: -0.5px;
+}
+.account-stat__label {
+    font-size: 0.86rem;
+    color: #6b6766;
+}
+
+.account-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+.account-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #ece7e2;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--color-dark);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.account-tool:hover {
+    border-color: var(--brand-pink-solid);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -16px rgba(207, 32, 93, 0.25);
+}
+.account-tool__title {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+.account-tool__desc {
+    font-size: 0.86rem;
+    color: #6b6766;
+    line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+    .account-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .account-stat { padding: 14px 16px; }
+    .account-stat__num { font-size: 1.6rem; }
+    .account-tools { grid-template-columns: 1fr; }
+}
