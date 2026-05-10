@@ -25,6 +25,13 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV DATABASE_URL=postgresql://build:build@localhost:5432/build?schema=public
 
+# NEXT_PUBLIC_* must be available at build time — Next inlines them into the
+# client bundle. compose passes them via `build.args`.
+ARG NEXT_PUBLIC_METRICA_ID
+ARG NEXT_PUBLIC_APP_URL
+ENV NEXT_PUBLIC_METRICA_ID=$NEXT_PUBLIC_METRICA_ID
+ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
+
 RUN npx prisma generate
 RUN npm run build
 
