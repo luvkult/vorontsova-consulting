@@ -27,6 +27,14 @@ const marckScript = Marck_Script({
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://vorontsova-consulting.ru';
 
+// device-width + initial-scale 1 so layout starts at the right reference width.
+// Pinch-zoom stays enabled — disabling it violates WCAG 2.1 SC 1.4.4.
+export const viewport = {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+};
+
 export const metadata = {
     metadataBase: new URL(SITE_URL),
     title: {

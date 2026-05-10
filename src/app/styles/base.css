@@ -61,17 +61,24 @@ object {
 }
 
 /* ─── Base Elements ──────────────────────────────────────────────────────────── */
-body {
-    background-color: var(--bg-color);
-    font-family: var(--font-manrope), system-ui, sans-serif;
-    color: var(--color-dark);
-    overflow-x: hidden;
+html {
+    /* Containing horizontal overflow on <html> too — without this pinch-zoom
+       lets fixed/absolute children (scribble SVG, hero halos, marquee
+       overruns) escape the viewport and the layout looks broken on mobile. */
+    overflow-x: clip;
     scrollbar-width: none;
     -ms-overflow-style: none;
     cursor: url("/cursors/default.svg") 2 0, auto;
 }
 
-html {
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    color: var(--color-dark);
+    /* `clip` is more robust than `hidden` on body — `hidden` creates a new
+       scroll container which breaks `position: sticky` on inner sections. */
+    overflow-x: clip;
+    max-width: 100vw;
     scrollbar-width: none;
     -ms-overflow-style: none;
     cursor: url("/cursors/default.svg") 2 0, auto;
