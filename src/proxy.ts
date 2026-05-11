@@ -8,5 +8,7 @@ export const { auth: proxy } = NextAuth(authConfig);
 export default proxy;
 
 export const config = {
-  matcher: ["/((?!api/auth|_next|.*\\..*).*)"],
+  matcher: [
+    "/((?!api/auth|_next|opengraph-image|twitter-image|icon|apple-icon|sitemap.xml|robots.txt|manifest.webmanifest|favicon.ico|.*\\..*).*)",
+  ],
 };
