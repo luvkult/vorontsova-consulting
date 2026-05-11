@@ -82,6 +82,7 @@ export const metadata = {
         googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
     },
     alternates: { canonical: SITE_URL },
+    manifest: '/manifest.webmanifest',
 };
 
 export default function RootLayout({ children }) {
